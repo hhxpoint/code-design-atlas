@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Code Design Atlas · 顶级代码设计知识图谱</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#FAFAF9; color:#27272A;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; }
+  header { max-width:860px; margin:0 auto; padding:64px 24px 28px; }
+  h1 { font-size:32px; letter-spacing:.5px; margin:0 0 12px; }
+  header p { color:#71717A; font-size:15px; line-height:1.8; margin:0; }
+  main { max-width:860px; margin:0 auto; padding:0 24px 72px; }
+  .card { display:flex; gap:0; padding:20px 0; border-top:1px solid #E4E4E7; }
+  .card:last-child { border-bottom:1px solid #E4E4E7; }
+  .stripe { flex:0 0 4px; border-radius:2px; margin-right:18px; }
+  .body { flex:1; min-width:0; }
+  .meta { display:flex; flex-wrap:wrap; gap:14px; font-size:12px; color:#A1A1AA; margin-bottom:8px; }
+  .tag { color:#3F3F46; font-weight:600; }
+  h2 { font-size:18px; line-height:1.5; margin:0 0 8px; }
+  h2 a { color:#18181B; text-decoration:none; }
+  h2 a:hover { text-decoration:underline; }
+  .one { margin:0 0 12px; color:#52525B; font-size:14px; line-height:1.7; }
+  .chip { display:inline-block; font-size:11px; color:#71717A; background:#F4F4F5;
+    padding:3px 8px; border-radius:10px; margin:0 8px 0 0; }
+  @media (max-width:640px) { header { padding-top:40px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Code Design Atlas</h1>
+  <p>顶级代码设计知识图谱。每天精选 1 个高 star、代码质量过硬的开源项目，只讲设计思想与可迁移的精华。共 1 篇。</p>
+</header>
+<main>
+    <article class="card">
+      <div class="stripe" style="background:#1D4ED8"></div>
+      <div class="body">
+        <div class="meta"><span>2026-12-10</span><span class="tag">存储与数据库</span><span>C · 78k+ stars</span></div>
+        <h2><a href="notes/2026-12-10-redis/README.md">Redis：单线程事件循环与数据结构特化的极致</a></h2>
+        <p class="one">用单线程事件循环消除锁竞争，用表示编码分离榨干每一字节内存</p>
+        <div class="tags"><span class="chip">#事件驱动</span><span class="chip">#反应器模式</span><span class="chip">#渐进式rehash</span><span class="chip">#SDS</span><span class="chip">#跳表</span></div>
+      </div>
+    </article>
+</main>
+</body>
+</html>

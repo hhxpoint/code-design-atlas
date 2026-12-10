@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-10",
+  "slug": "redis",
+  "project": "redis",
+  "repo": "https://github.com/redis/redis",
+  "language": "C",
+  "stars": "78k+",
+  "domain": "内存数据库",
+  "category": "存储与数据库",
+  "title": "Redis：单线程事件循环与数据结构特化的极致",
+  "one_liner": "用单线程事件循环消除锁竞争，用表示编码分离榨干每一字节内存",
+  "tags": [
+    "事件驱动",
+    "反应器模式",
+    "渐进式rehash",
+    "SDS",
+    "跳表"
+  ]
+}
