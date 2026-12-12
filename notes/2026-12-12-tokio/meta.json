@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-12",
+  "slug": "tokio",
+  "project": "tokio",
+  "repo": "https://github.com/tokio-rs/tokio",
+  "language": "Rust",
+  "stars": "34k+",
+  "domain": "异步运行时",
+  "category": "并发与异步",
+  "title": "Tokio：工作窃取调度器与协作式调度的工程巅峰",
+  "one_liner": "用工作窃取加 LIFO 槽榨干多核，用协作式预算和时间轮把「永不阻塞」变成可验证的工程约束",
+  "tags": [
+    "工作窃取",
+    "协作式调度",
+    "反应器",
+    "分层时间轮",
+    "任务状态机",
+    "MPSC注入队列"
+  ]
+}

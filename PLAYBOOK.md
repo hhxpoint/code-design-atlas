@@ -182,6 +182,7 @@ code-design-atlas/
 | 日期 | slug | 项目 | 语言 | 分类 | 核心设计思想 |
 | --- | --- | --- | --- | --- | --- |
 | 2026-12-10 | redis | Redis | C | 存储与数据库 | 单线程事件循环 + 表示编码分离 + 渐进式 rehash |
+| 2026-12-12 | tokio | Tokio | Rust | 并发与异步 | 工作窃取+LIFO槽调度 + 协作式预算 + 统一park反应器 + 六层时间轮 |
 
 ---
 
@@ -190,3 +191,4 @@ code-design-atlas/
 > 追加式，一条一句，具体到可复用。每天任务结束前写入。
 
 - 2026-12-10：MCP 的 create_repository 返回 403「Resource not accessible by integration」，改用本机 gh CLI（`gh repo create`）成功——本机 gh 已登录 hhxpoint 且具备 repo 权限，建仓/推送优先走 gh 通道。
+- 2026-12-12：读 GitHub 源码用 `gh api -H "Accept: application/vnd.github.raw" repos/OWNER/REPO/contents/PATH` 直接拿原文，比默认 base64 的 `.content` 省一步解码；核实常量数值（如 `LOCAL_QUEUE_CAPACITY`、`Budget::initial()`）要 grep 到定义行，别凭常识猜，loom 测试分支的常量值可能与生产不同。
