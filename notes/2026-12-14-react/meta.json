@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-14",
+  "slug": "react",
+  "project": "React",
+  "repo": "https://github.com/facebook/react",
+  "language": "JavaScript",
+  "stars": "252k+",
+  "domain": "用户界面运行时",
+  "category": "前端架构",
+  "title": "React：把 UI 更新变成可中断的链表遍历，用双缓冲与 Lane 完成优先级调度",
+  "one_liner": "用 Fiber 链表替代递归调用栈获得可中断渲染，用双缓冲树隔离中间态，用 Lane 位掩码表达优先级批次，用 HostConfig 把协调算法与渲染平台解耦",
+  "tags": [
+    "Fiber",
+    "双缓冲",
+    "Lane优先级",
+    "可中断渲染",
+    "HostConfig",
+    "副作用位标志"
+  ]
+}
