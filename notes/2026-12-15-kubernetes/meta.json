@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-15",
+  "slug": "kubernetes",
+  "project": "Kubernetes",
+  "repo": "https://github.com/kubernetes/kubernetes",
+  "language": "Go",
+  "stars": "128k+",
+  "domain": "容器编排与声明式基础设施",
+  "category": "基础设施与配置",
+  "title": "Kubernetes：把命令式操作改写成可自愈的调谐循环，用一份 watch 撑起整个控制平面",
+  "one_liner": "以期望状态为唯一真源反复逼近实际状态，用共享 Informer 缓存、按 key 去重的工作队列与阶段化插件框架，把分布式控制面的复杂度收敛成可控的机械循环",
+  "tags": [
+    "调谐循环",
+    "Informer",
+    "DeltaFIFO",
+    "工作队列",
+    "插件框架",
+    "Lease租约"
+  ]
+}

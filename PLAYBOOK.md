@@ -184,6 +184,7 @@ code-design-atlas/
 | 2026-12-10 | redis | Redis | C | 存储与数据库 | 单线程事件循环 + 表示编码分离 + 渐进式 rehash |
 | 2026-12-12 | tokio | Tokio | Rust | 并发与异步 | 工作窃取+LIFO槽调度 + 协作式预算 + 统一park反应器 + 六层时间轮 |
 | 2026-12-14 | react | React | JavaScript | 前端架构 | Fiber链表可中断渲染 + 双缓冲Fiber树 + Lane位掩码优先级 + 两阶段提交 + HostConfig平台解耦 |
+| 2026-12-15 | kubernetes | Kubernetes | Go | 基础设施与配置 | 期望状态调谐循环 + 父子事件归一化为拥有者key + 共享Informer缓存扇出 + Scheme/Admission两阶段链 + 阶段化插件框架 |
 
 ---
 
@@ -195,3 +196,6 @@ code-design-atlas/
 - 2026-12-12：读 GitHub 源码用 `gh api -H "Accept: application/vnd.github.raw" repos/OWNER/REPO/contents/PATH` 直接拿原文，比默认 base64 的 `.content` 省一步解码；核实常量数值（如 `LOCAL_QUEUE_CAPACITY`、`Budget::initial()`）要 grep 到定义行，别凭常识猜，loom 测试分支的常量值可能与生产不同。
 - 2026-12-14：数值常量要追到 fork 定义文件而非只用主文件——`frameYieldMs` 在 Scheduler.js 只是 import，默认 fork 是 5ms、`www` fork 是 10ms，写进笔记前必须 `gh api` 逐个 fork 核实并注明差异。
 - 2026-12-14：笔记内跨篇链接是相对仓库 notes/<date>-<slug>/README.md 解析的，必须写 `../YYYY-MM-DD-slug/README.md`，写成裸文件名会指向不存在的同目录文件。
+- 2026-12-15：Kubernetes master 的 client-go 已泛型化且 API 迭代，旧博客里的 `sharedIndexInformer.HandleDeltas` 在源码中已是小写 `handleDeltas`，`workqueue.Type` 变成 `Typed[any]` 别名——函数名一律先用 `gh api` 原文核实再写进笔记。
+- 2026-12-15：退避常量要跨文件追踪——默认 5ms/1000s 与 10qps/burst100 在 `default_rate_limiters.go`，`maxRetries=15` 及退避序列在 `deployment_controller.go`，只查一处会写错。
+- 2026-12-15：一手源码的包注释可能陈旧——leaderelection 包注释仍写 endpoints annotation，实际实现已走 `resourcelock.LeaseLock`；论断以代码实体为准，并把这个差异作为「边界与代价」的真实素材。
