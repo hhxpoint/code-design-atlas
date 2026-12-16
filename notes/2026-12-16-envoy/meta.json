@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-16",
+  "slug": "envoy",
+  "project": "Envoy",
+  "repo": "https://github.com/envoyproxy/envoy",
+  "language": "C++",
+  "stars": "29387",
+  "domain": "服务网格数据面代理",
+  "category": "网络与分布式",
+  "title": "Envoy：无锁数据面与可中断过滤器链的工程化极致",
+  "one_liner": "用线程本地槽位把控制面更新搬出热路径，用显式状态机把异步与背压变成可编程的暂停和续跑",
+  "tags": [
+    "ThreadLocal",
+    "无锁数据面",
+    "过滤器链",
+    "水位背压",
+    "xDS",
+    "HeaderMap"
+  ]
+}

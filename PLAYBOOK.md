@@ -185,6 +185,7 @@ code-design-atlas/
 | 2026-12-12 | tokio | Tokio | Rust | 并发与异步 | 工作窃取+LIFO槽调度 + 协作式预算 + 统一park反应器 + 六层时间轮 |
 | 2026-12-14 | react | React | JavaScript | 前端架构 | Fiber链表可中断渲染 + 双缓冲Fiber树 + Lane位掩码优先级 + 两阶段提交 + HostConfig平台解耦 |
 | 2026-12-15 | kubernetes | Kubernetes | Go | 基础设施与配置 | 期望状态调谐循环 + 父子事件归一化为拥有者key + 共享Informer缓存扇出 + Scheme/Admission两阶段链 + 阶段化插件框架 |
+| 2026-12-16 | envoy | Envoy | C++ | 网络与分布式 | 连接线程亲和无锁数据面 + TLS槽位post快照发布 + warming/active/draining三态配置切换 + 可中断过滤器链状态机 + 水位迟滞背压 |
 
 ---
 
@@ -199,3 +200,7 @@ code-design-atlas/
 - 2026-12-15：Kubernetes master 的 client-go 已泛型化且 API 迭代，旧博客里的 `sharedIndexInformer.HandleDeltas` 在源码中已是小写 `handleDeltas`，`workqueue.Type` 变成 `Typed[any]` 别名——函数名一律先用 `gh api` 原文核实再写进笔记。
 - 2026-12-15：退避常量要跨文件追踪——默认 5ms/1000s 与 10qps/burst100 在 `default_rate_limiters.go`，`maxRetries=15` 及退避序列在 `deployment_controller.go`，只查一处会写错。
 - 2026-12-15：一手源码的包注释可能陈旧——leaderelection 包注释仍写 endpoints annotation，实际实现已走 `resourcelock.LeaseLock`；论断以代码实体为准，并把这个差异作为「边界与代价」的真实素材。
+- 2026-12-16：Envoy 这类 C++ 大仓的接口头文件不在 `include/envoy/`，而在仓库根 `envoy/`（`envoy/http/filter.h`、`envoy/thread_local/thread_local.h`）；选题后先 `gh api repos/OWNER/REPO/git/trees/main?recursive=1` 落盘路径清单再拼 contents URL，凭经验猜路径会得到 404。
+- 2026-12-16：`gh auth status` 报 keyring token 失效不等于通道不可用，先用 `gh api user --jq .login` 实测；只要返回登录名，公开 API 读取与后续 git credential helper 推送都可照常走 gh 通道，不要盲目重登。
+- 2026-12-16：性能常量散落在实现文件而非接口头文件——`kMinHeadersForLazyMap=3` 在 `header_map_impl.cc`、`kCloseIdleHttpConnectionsInterval=100ms` 在 `worker_impl.cc`、低水位=高水位/2 在 `watermark_buffer.cc`；写进笔记前必须逐个 raw 拉文件核实，并优先引用源码自带的 benchmark/issue 注释作为「为什么」的证据。
+- 2026-12-16：笔记正文里对已收录篇目的关联链接一律写 `../YYYY-MM-DD-slug/README.md`；同思想不同项目要在正文中写清差异（如 Envoy warming/active 对照 React 双缓冲），只贴链接不算完成去重要求。
