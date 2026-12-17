@@ -186,6 +186,7 @@ code-design-atlas/
 | 2026-12-14 | react | React | JavaScript | 前端架构 | Fiber链表可中断渲染 + 双缓冲Fiber树 + Lane位掩码优先级 + 两阶段提交 + HostConfig平台解耦 |
 | 2026-12-15 | kubernetes | Kubernetes | Go | 基础设施与配置 | 期望状态调谐循环 + 父子事件归一化为拥有者key + 共享Informer缓存扇出 + Scheme/Admission两阶段链 + 阶段化插件框架 |
 | 2026-12-16 | envoy | Envoy | C++ | 网络与分布式 | 连接线程亲和无锁数据面 + TLS槽位post快照发布 + warming/active/draining三态配置切换 + 可中断过滤器链状态机 + 水位迟滞背压 |
+| 2026-12-17 | spring-framework | Spring Framework | Java | 框架与抽象 | BeanDefinition蓝图先编译后实例化 + 三级缓存延迟决定早期引用形态 + 有序BeanPostProcessor生命周期流水线 + 代理策略工厂 + 6.2宽松创建让步全局锁 |
 
 ---
 
@@ -204,3 +205,5 @@ code-design-atlas/
 - 2026-12-16：`gh auth status` 报 keyring token 失效不等于通道不可用，先用 `gh api user --jq .login` 实测；只要返回登录名，公开 API 读取与后续 git credential helper 推送都可照常走 gh 通道，不要盲目重登。
 - 2026-12-16：性能常量散落在实现文件而非接口头文件——`kMinHeadersForLazyMap=3` 在 `header_map_impl.cc`、`kCloseIdleHttpConnectionsInterval=100ms` 在 `worker_impl.cc`、低水位=高水位/2 在 `watermark_buffer.cc`；写进笔记前必须逐个 raw 拉文件核实，并优先引用源码自带的 benchmark/issue 注释作为「为什么」的证据。
 - 2026-12-16：笔记正文里对已收录篇目的关联链接一律写 `../YYYY-MM-DD-slug/README.md`；同思想不同项目要在正文中写清差异（如 Envoy warming/active 对照 React 双缓冲），只贴链接不算完成去重要求。
+- 2026-12-17：`sync_to_github.py --check` 按字面字符串匹配章节标题，必须写裸标题 `## 一句话定位` / `## 架构设计思想` / `## 代码设计思想` / `## 精华提炼` / `## 边界与代价`，加「一、二、三…」中文序号前缀会导致校验失败，写完后先跑一次 check 再记账。
+- 2026-12-17：Spring Framework 主线的 `DefaultSingletonBeanRegistry` 已不止经典三级缓存，6.2 起加入 `singletonLock` tryLock + lenient creation（锁外创建）与等待线程图，写旧资料常见的「三级缓存破循环」前必须 raw 拉当前 main 源码，把新机制一并纳入，否则论断过时。

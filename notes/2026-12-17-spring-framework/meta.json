@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-17",
+  "slug": "spring-framework",
+  "project": "Spring Framework",
+  "repo": "https://github.com/spring-projects/spring-framework",
+  "language": "Java",
+  "stars": "60,360",
+  "domain": "IoC 容器与 AOP 框架",
+  "category": "框架与抽象",
+  "title": "Spring Framework：把对象图的构建拆成「元数据—分阶段暴露—后处理增强」三段流水线",
+  "one_liner": "用 BeanDefinition 蓝图解耦描述与实例化，用三级缓存让循环依赖在对象未完成时即可解析，用有序后处理链把横切逻辑钉在生命周期的固定断点上",
+  "tags": [
+    "依赖注入",
+    "控制反转",
+    "三级缓存",
+    "BeanPostProcessor",
+    "AOP代理",
+    "生命周期"
+  ]
+}
