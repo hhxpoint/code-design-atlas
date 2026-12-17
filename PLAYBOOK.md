@@ -207,3 +207,4 @@ code-design-atlas/
 - 2026-12-16：笔记正文里对已收录篇目的关联链接一律写 `../YYYY-MM-DD-slug/README.md`；同思想不同项目要在正文中写清差异（如 Envoy warming/active 对照 React 双缓冲），只贴链接不算完成去重要求。
 - 2026-12-17：`sync_to_github.py --check` 按字面字符串匹配章节标题，必须写裸标题 `## 一句话定位` / `## 架构设计思想` / `## 代码设计思想` / `## 精华提炼` / `## 边界与代价`，加「一、二、三…」中文序号前缀会导致校验失败，写完后先跑一次 check 再记账。
 - 2026-12-17：Spring Framework 主线的 `DefaultSingletonBeanRegistry` 已不止经典三级缓存，6.2 起加入 `singletonLock` tryLock + lenient creation（锁外创建）与等待线程图，写旧资料常见的「三级缓存破循环」前必须 raw 拉当前 main 源码，把新机制一并纳入，否则论断过时。
+- 2026-12-17：`sync_to_github.py --push` 的 git 通道报 `Failed to connect to github.com:443`（本地产物已保留、未重试），但同机 `gh api` 读写正常；此时用 Git Data API 把 `.atlas_repo/` 里变更文件做一次原子提交即可完成入库——依次 POST `git/blobs` → POST `git/trees`（带 base_tree）→ POST `git/commits`（带 parent）→ PATCH `git/refs/heads/main`，不要重跑 push 脚本。
