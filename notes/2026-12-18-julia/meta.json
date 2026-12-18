@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-18",
+  "slug": "julia",
+  "project": "Julia",
+  "repo": "https://github.com/JuliaLang/julia",
+  "language": "Julia",
+  "stars": "49.3k",
+  "domain": "科学计算语言与运行时",
+  "category": "编译器与语言",
+  "title": "Julia：以多分派为轴、用 world age 给方法表加时间维度",
+  "one_liner": "让所有参数共同参与方法选择，再用单调版本号隔离\"定义时刻\"，把动态语言的灵活与静态特化的性能压进同一套分派缓存",
+  "tags": [
+    "多分派",
+    "world-age",
+    "类型特化",
+    "分派缓存",
+    "缓存失效",
+    "类型层次"
+  ]
+}

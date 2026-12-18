@@ -187,6 +187,7 @@ code-design-atlas/
 | 2026-12-15 | kubernetes | Kubernetes | Go | 基础设施与配置 | 期望状态调谐循环 + 父子事件归一化为拥有者key + 共享Informer缓存扇出 + Scheme/Admission两阶段链 + 阶段化插件框架 |
 | 2026-12-16 | envoy | Envoy | C++ | 网络与分布式 | 连接线程亲和无锁数据面 + TLS槽位post快照发布 + warming/active/draining三态配置切换 + 可中断过滤器链状态机 + 水位迟滞背压 |
 | 2026-12-17 | spring-framework | Spring Framework | Java | 框架与抽象 | BeanDefinition蓝图先编译后实例化 + 三级缓存延迟决定早期引用形态 + 有序BeanPostProcessor生命周期流水线 + 代理策略工厂 + 6.2宽松创建让步全局锁 |
+| 2026-12-18 | julia | Julia | Julia | 编译器与语言 | 具体类型不可继承把分派降为树+哈希 + world age单调版本轴实现无锁快照 + 四级渐进查找漏斗 + backedge递归截断max_world + 按实参类型元组特化MethodInstance |
 
 ---
 
@@ -208,3 +209,6 @@ code-design-atlas/
 - 2026-12-17：`sync_to_github.py --check` 按字面字符串匹配章节标题，必须写裸标题 `## 一句话定位` / `## 架构设计思想` / `## 代码设计思想` / `## 精华提炼` / `## 边界与代价`，加「一、二、三…」中文序号前缀会导致校验失败，写完后先跑一次 check 再记账。
 - 2026-12-17：Spring Framework 主线的 `DefaultSingletonBeanRegistry` 已不止经典三级缓存，6.2 起加入 `singletonLock` tryLock + lenient creation（锁外创建）与等待线程图，写旧资料常见的「三级缓存破循环」前必须 raw 拉当前 main 源码，把新机制一并纳入，否则论断过时。
 - 2026-12-17：`sync_to_github.py --push` 的 git 通道报 `Failed to connect to github.com:443`（本地产物已保留、未重试），但同机 `gh api` 读写正常；此时用 Git Data API 把 `.atlas_repo/` 里变更文件做一次原子提交即可完成入库——依次 POST `git/blobs` → POST `git/trees`（带 base_tree）→ POST `git/commits`（带 parent）→ PATCH `git/refs/heads/main`，不要重跑 push 脚本。
+- 2026-12-18：选题先看候选仓库 README 是否声明迁移且不再镜像——ziglang/zig 的 GitHub README 明写 "Moved to Codeberg / This repository is not mirrored"，残留快照不是一手材料，宁可换项目；本轮据此从 Zig 改选 Julia。
+- 2026-12-18：`gh api repos/OWNER/REPO` 的 `language` 字段必须现场核实、不能按仓库名猜——microsoft/TypeScript 已被标成 Go、pnpm 已被标成 Rust，照名字判断会误判语言去重而撞车。
+- 2026-12-18：老牌项目的旧资料里的机制可能已退化——Julia 的 `jl_cachearg_offset()` 在旧博客里是构造函数分派偏移，当前 master（`src/gf.c:138-141`）已恒返回 0；写进笔记前必须 raw 拉当前源码核实函数体，不能只核函数名存在。
