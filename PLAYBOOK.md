@@ -188,6 +188,7 @@ code-design-atlas/
 | 2026-12-16 | envoy | Envoy | C++ | 网络与分布式 | 连接线程亲和无锁数据面 + TLS槽位post快照发布 + warming/active/draining三态配置切换 + 可中断过滤器链状态机 + 水位迟滞背压 |
 | 2026-12-17 | spring-framework | Spring Framework | Java | 框架与抽象 | BeanDefinition蓝图先编译后实例化 + 三级缓存延迟决定早期引用形态 + 有序BeanPostProcessor生命周期流水线 + 代理策略工厂 + 6.2宽松创建让步全局锁 |
 | 2026-12-18 | julia | Julia | Julia | 编译器与语言 | 具体类型不可继承把分派降为树+哈希 + world age单调版本轴实现无锁快照 + 四级渐进查找漏斗 + backedge递归截断max_world + 按实参类型元组特化MethodInstance |
+| 2026-12-19 | git | Git | C | 数据结构与算法工程 | 内容寻址hash编码身份/完整性/类型 + ref_storage_be函数表后端零调用侧迁移 + 文件锁两阶段引用事务prepare/finish/abort + mmap快照stat失效检查持锁免校验 + freshen刷mtime替代重写 + 开放寻址命中swap到探查起点 + racy-git读写双向防御 |
 
 ---
 
@@ -212,3 +213,6 @@ code-design-atlas/
 - 2026-12-18：选题先看候选仓库 README 是否声明迁移且不再镜像——ziglang/zig 的 GitHub README 明写 "Moved to Codeberg / This repository is not mirrored"，残留快照不是一手材料，宁可换项目；本轮据此从 Zig 改选 Julia。
 - 2026-12-18：`gh api repos/OWNER/REPO` 的 `language` 字段必须现场核实、不能按仓库名猜——microsoft/TypeScript 已被标成 Go、pnpm 已被标成 Rust，照名字判断会误判语言去重而撞车。
 - 2026-12-18：老牌项目的旧资料里的机制可能已退化——Julia 的 `jl_cachearg_offset()` 在旧博客里是构造函数分派偏移，当前 master（`src/gf.c:138-141`）已恒返回 0；写进笔记前必须 raw 拉当前源码核实函数体，不能只核函数名存在。
+- 2026-12-19：git/git 的 `Documentation/technical/pack-format.adoc` 等格式文档已迁到 `Documentation/gitformat-*.adoc`（仓库根下一级），按旧路径拼 contents URL 会 404；大仓文档路径也会迁移，先列目录再拼 URL。
+- 2026-12-19：`refs-internal.h` 已从仓库根迁到 `refs/refs-internal.h`，git 这类按子系统拆目录的仓，头文件常与实现同目录；404 后的第一反应应该是「路径迁移」而不是「文件不存在」，用 contents API 列子目录确认。
+- 2026-12-19：长文生成时若发现某段内容失控（重复、乱码、自我修正痕迹混入正文），不要逐段修补——整篇重写并保留一份「已核实锚点行号表」作为唯一事实源，比在坏稿上打补丁可靠得多。

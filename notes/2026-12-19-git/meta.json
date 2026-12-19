@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-19",
+  "slug": "git",
+  "project": "git",
+  "repo": "https://github.com/git/git",
+  "language": "C",
+  "stars": "64.8k+",
+  "domain": "版本控制系统 / 内容寻址对象数据库",
+  "category": "数据结构与算法工程",
+  "title": "Git：内容寻址对象模型与两阶段引用事务的工程典范",
+  "one_liner": "用内容寻址把一切历史变成可验证的不可变 DAG，再用引用事务与文件锁把并发写降级为文件系统原语",
+  "tags": [
+    "内容寻址",
+    "函数表多态",
+    "两阶段事务",
+    "racy-git",
+    "slab内存池"
+  ]
+}
