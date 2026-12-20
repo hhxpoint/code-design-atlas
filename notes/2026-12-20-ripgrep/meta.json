@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-20",
+  "slug": "ripgrep",
+  "project": "ripgrep",
+  "repo": "https://github.com/BurntSushi/ripgrep",
+  "language": "Rust",
+  "stars": "71,153",
+  "domain": "命令行递归搜索工具",
+  "category": "构建与工具链",
+  "title": "ripgrep：把并行性交给遍历器，把正确性交给默认实现",
+  "one_liner": "用持久化 ignore 树解锁无锁并行遍历，用 Candidate/Confirmed 两阶段契约把正则搜索拆成向量化预筛与精确验证",
+  "tags": [
+    "并行遍历",
+    "字面量预过滤",
+    "持久化数据结构",
+    "滚动缓冲区",
+    "渐进增强接口",
+    "mmap启发式"
+  ]
+}

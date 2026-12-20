@@ -189,6 +189,7 @@ code-design-atlas/
 | 2026-12-17 | spring-framework | Spring Framework | Java | 框架与抽象 | BeanDefinition蓝图先编译后实例化 + 三级缓存延迟决定早期引用形态 + 有序BeanPostProcessor生命周期流水线 + 代理策略工厂 + 6.2宽松创建让步全局锁 |
 | 2026-12-18 | julia | Julia | Julia | 编译器与语言 | 具体类型不可继承把分派降为树+哈希 + world age单调版本轴实现无锁快照 + 四级渐进查找漏斗 + backedge递归截断max_world + 按实参类型元组特化MethodInstance |
 | 2026-12-19 | git | Git | C | 数据结构与算法工程 | 内容寻址hash编码身份/完整性/类型 + ref_storage_be函数表后端零调用侧迁移 + 文件锁两阶段引用事务prepare/finish/abort + mmap快照stat失效检查持锁免校验 + freshen刷mtime替代重写 + 开放寻址命中swap到探查起点 + racy-git读写双向防御 |
+| 2026-12-20 | ripgrep | ripgrep | Rust | 构建与工具链 | 并行交给遍历器每线程clone独立worker + 持久化ignore树Arc快照无锁继承 + 输入≤10且全为文件才启用mmap + Matcher/Searcher/Printer三段组合 + 遍历深度编码显式路径 + trait默认实现兜底正确性 + HIR字面量预过滤Candidate/Confirmed两阶段 + 64KB滚动缓冲翻倍扩容 |
 
 ---
 
@@ -216,3 +217,7 @@ code-design-atlas/
 - 2026-12-19：git/git 的 `Documentation/technical/pack-format.adoc` 等格式文档已迁到 `Documentation/gitformat-*.adoc`（仓库根下一级），按旧路径拼 contents URL 会 404；大仓文档路径也会迁移，先列目录再拼 URL。
 - 2026-12-19：`refs-internal.h` 已从仓库根迁到 `refs/refs-internal.h`，git 这类按子系统拆目录的仓，头文件常与实现同目录；404 后的第一反应应该是「路径迁移」而不是「文件不存在」，用 contents API 列子目录确认。
 - 2026-12-19：长文生成时若发现某段内容失控（重复、乱码、自我修正痕迹混入正文），不要逐段修补——整篇重写并保留一份「已核实锚点行号表」作为唯一事实源，比在坏稿上打补丁可靠得多。
+- 2026-12-20：ripgrep 仓库已重构为 crates/core、regex、searcher、ignore、globset 等独立 crate，旧资料里的 `src/`、`crates/grep-regex/` 路径全部失效——选题后先 `gh api repos/OWNER/REPO/git/trees/master?recursive=1` 落盘路径清单再拼 contents URL。
+- 2026-12-20：ripgrep 的一手设计文档写在源码注释里（`crates/ignore/src/dir.rs` 头部讲持久化树为并行而生、`crates/regex/src/literal.rs` 头部讲逐行搜索是预过滤前提），写「为什么」优先 raw 拉模块头部注释，比二手博客可靠。
+- 2026-12-20：性能启发式要追到决策点而非能力定义——`MmapChoice::auto()` 只表示能力，`crates/core/flags/hiargs.rs:251-262` 才是真正触发条件（路径数≤10且全为文件），只查前者会写出错误的触发条件。
+- 2026-12-20：老项目的自述优化可能已退化——ripgrep `literal.rs` 注释承认 Rust 正则引擎已内建同类 inner literal 优化，本层只在引擎未加速时介入；写「为什么」必须读当前源码注释，不能照抄旧资料。
