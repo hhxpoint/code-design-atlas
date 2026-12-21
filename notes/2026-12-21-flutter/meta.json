@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-21",
+  "slug": "flutter",
+  "project": "Flutter",
+  "repo": "https://github.com/flutter/flutter",
+  "language": "Dart",
+  "stars": "181k+",
+  "domain": "跨平台声明式 UI 框架",
+  "category": "前端架构",
+  "title": "Flutter：三树架构与约束布局——把浏览器那套渲染责任全部收回框架",
+  "one_liner": "用 Widget/Element/RenderObject 三棵树把「描述、身份、几何」彻底分离，用单向约束布局把 O(N²) 的 UI 排布压成一次下推一次上收",
+  "tags": [
+    "声明式UI",
+    "三树架构",
+    "约束布局",
+    "脏标记帧调度",
+    "Element复用",
+    "mixin绑定"
+  ]
+}

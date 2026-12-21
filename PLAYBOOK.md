@@ -190,6 +190,7 @@ code-design-atlas/
 | 2026-12-18 | julia | Julia | Julia | 编译器与语言 | 具体类型不可继承把分派降为树+哈希 + world age单调版本轴实现无锁快照 + 四级渐进查找漏斗 + backedge递归截断max_world + 按实参类型元组特化MethodInstance |
 | 2026-12-19 | git | Git | C | 数据结构与算法工程 | 内容寻址hash编码身份/完整性/类型 + ref_storage_be函数表后端零调用侧迁移 + 文件锁两阶段引用事务prepare/finish/abort + mmap快照stat失效检查持锁免校验 + freshen刷mtime替代重写 + 开放寻址命中swap到探查起点 + racy-git读写双向防御 |
 | 2026-12-20 | ripgrep | ripgrep | Rust | 构建与工具链 | 并行交给遍历器每线程clone独立worker + 持久化ignore树Arc快照无锁继承 + 输入≤10且全为文件才启用mmap + Matcher/Searcher/Printer三段组合 + 遍历深度编码显式路径 + trait默认实现兜底正确性 + HIR字面量预过滤Candidate/Confirmed两阶段 + 64KB滚动缓冲翻倍扩容 |
+| 2026-12-21 | flutter | Flutter | Dart | 前端架构 | Widget/Element/RenderObject三树分离配置/身份/几何 + 单向约束布局下推尺寸上收isTight剪枝 + canUpdate只判runtimeType与key最小化身份 + 脏标记延迟批量帧刷新相位机去重 + relayout boundary截断依赖传播 + mixin线性组合Binding能力链 + parentData槽父挂私有附注 + GlobalKey全局注册表O(1)跨树访问 |
 
 ---
 
@@ -221,3 +222,7 @@ code-design-atlas/
 - 2026-12-20：ripgrep 的一手设计文档写在源码注释里（`crates/ignore/src/dir.rs` 头部讲持久化树为并行而生、`crates/regex/src/literal.rs` 头部讲逐行搜索是预过滤前提），写「为什么」优先 raw 拉模块头部注释，比二手博客可靠。
 - 2026-12-20：性能启发式要追到决策点而非能力定义——`MmapChoice::auto()` 只表示能力，`crates/core/flags/hiargs.rs:251-262` 才是真正触发条件（路径数≤10且全为文件），只查前者会写出错误的触发条件。
 - 2026-12-20：老项目的自述优化可能已退化——ripgrep `literal.rs` 注释承认 Rust 正则引擎已内建同类 inner literal 优化，本层只在引擎未加速时介入；写「为什么」必须读当前源码注释，不能照抄旧资料。
+- 2026-12-21：Flutter 的 `GlobalKey` 不在 `foundation/key.dart`（该文件只有 Key/UniqueKey/ValueKey），而在 `widgets/framework.dart:161`，靠 `buildOwner._globalKeyRegistry` 全局 map 查找；按旧印象去 key.dart 找会扑空，先 grep 类名定位真实文件。
+- 2026-12-21：Flutter 新版把脏 element 的刷新核心从旧资料的 `BuildOwner.buildScope` 内部逻辑拆出 `_flushDirtyElements`（framework.dart:2848），且脏列表挂在 `element.buildScope._dirtyElements`（`:2760`）而非直接 `BuildOwner._dirtyElements`；写旧机制前必须 raw 拉当前 framework.dart 核实方法名与归属对象。
+- 2026-12-21：`RenderBox` 新版引入 `_LayoutCacheStorage` + `_computeWithTimeline`/`memoize`（box.dart:1585/1625）对 intrinsic 等做记忆化，旧资料没有；"每次都重新算 intrinsic"的描述已过时，写缓存设计要点要纳入这一层。
+- 2026-12-21：选题现场核实语言字段很关键——Svelte 被 gh 标为 JavaScript（非 TypeScript），Flutter 标 Dart、Vue 标 TypeScript、Ray 标 Python；靠仓库名猜语言会误判跨语言轮换去重。
