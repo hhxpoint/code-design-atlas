@@ -31,9 +31,18 @@
 <body>
 <header>
   <h1>Code Design Atlas</h1>
-  <p>顶级代码设计知识图谱。每天精选 1 个高 star、代码质量过硬的开源项目，只讲设计思想与可迁移的精华。共 10 篇。</p>
+  <p>顶级代码设计知识图谱。每天精选 1 个高 star、代码质量过硬的开源项目，只讲设计思想与可迁移的精华。共 11 篇。</p>
 </header>
 <main>
+    <article class="card">
+      <div class="stripe" style="background:#1D4ED8"></div>
+      <div class="body">
+        <div class="meta"><span>2026-12-22</span><span class="tag">存储与数据库</span><span>Go · 52.8k stars</span></div>
+        <h2><a href="notes/2026-12-22-etcd/README.md">etcd：全局单调 Revision 与批量提交——把共识日志、MVCC 与 Watch 缝成一台状态机</a></h2>
+        <p class="one">用 (Main, Sub) 二级 Revision 给每次事务赋予全局可比的时间轴，以内存 B-tree 索引指向 bbolt 追加写，并用批量提交与版本化读缓冲让强一致与高吞吐共存</p>
+        <div class="tags"><span class="chip">#Raft</span><span class="chip">#MVCC</span><span class="chip">#全局Revision</span><span class="chip">#WatchableStore</span><span class="chip">#批量提交</span><span class="chip">#一致索引</span></div>
+      </div>
+    </article>
     <article class="card">
       <div class="stripe" style="background:#0369A1"></div>
       <div class="body">

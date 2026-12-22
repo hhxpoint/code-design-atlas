@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-22",
+  "slug": "etcd",
+  "project": "etcd",
+  "repo": "https://github.com/etcd-io/etcd",
+  "language": "Go",
+  "stars": "52.8k",
+  "domain": "分布式高可用键值存储",
+  "category": "存储与数据库",
+  "title": "etcd：全局单调 Revision 与批量提交——把共识日志、MVCC 与 Watch 缝成一台状态机",
+  "one_liner": "用 (Main, Sub) 二级 Revision 给每次事务赋予全局可比的时间轴，以内存 B-tree 索引指向 bbolt 追加写，并用批量提交与版本化读缓冲让强一致与高吞吐共存",
+  "tags": [
+    "Raft",
+    "MVCC",
+    "全局Revision",
+    "WatchableStore",
+    "批量提交",
+    "一致索引"
+  ]
+}
