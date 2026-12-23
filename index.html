@@ -31,9 +31,18 @@
 <body>
 <header>
   <h1>Code Design Atlas</h1>
-  <p>顶级代码设计知识图谱。每天精选 1 个高 star、代码质量过硬的开源项目，只讲设计思想与可迁移的精华。共 11 篇。</p>
+  <p>顶级代码设计知识图谱。每天精选 1 个高 star、代码质量过硬的开源项目，只讲设计思想与可迁移的精华。共 12 篇。</p>
 </header>
 <main>
+    <article class="card">
+      <div class="stripe" style="background:#7C3AED"></div>
+      <div class="body">
+        <div class="meta"><span>2026-12-23</span><span class="tag">网络与分布式</span><span>C++ · 45.5k+ stars</span></div>
+        <h2><a href="notes/2026-12-23-grpc/README.md">gRPC C-core：线性过滤器栈、Combiner 与非并行 Promise 的十年演进</a></h2>
+        <p class="one">用统一 op batch 与线性 filter 栈锚定 RPC 语义，用 Combiner/ExecCtx 把串行化从线程阻塞中解耦，再以 EventEngine + Promise/Party 并发非并行模型渐进替换旧 iomgr</p>
+        <div class="tags"><span class="chip">#通道过滤器栈</span><span class="chip">#Combiner</span><span class="chip">#EventEngine</span><span class="chip">#Promise Party</span><span class="chip">#内存配额回收</span><span class="chip">#渐进式架构迁移</span></div>
+      </div>
+    </article>
     <article class="card">
       <div class="stripe" style="background:#1D4ED8"></div>
       <div class="body">

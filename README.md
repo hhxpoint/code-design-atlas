@@ -5,9 +5,9 @@
 
 不复述功能，只讲设计。每篇都回答三个问题——它面对什么约束、作者做了什么取舍、我能拿走什么。
 
-> **最新一篇**：[etcd：全局单调 Revision 与批量提交——把共识日志、MVCC 与 Watch 缝成一台状态机](notes/2026-12-22-etcd/README.md)
+> **最新一篇**：[gRPC C-core：线性过滤器栈、Combiner 与非并行 Promise 的十年演进](notes/2026-12-23-grpc/README.md)
 
-目前已收录 **11** 篇。
+目前已收录 **12** 篇。
 
 ## 按分类浏览
 
@@ -24,10 +24,11 @@
 | 2026-12-22 | [etcd](notes/2026-12-22-etcd/README.md) | Go | 用 (Main, Sub) 二级 Revision 给每次事务赋予全局可比的时间轴，以内存 B-tree 索引指向 bbolt 追加写，并用批量提交与版本化读缓冲让强一致与高吞吐共存 |
 | 2026-12-10 | [redis](notes/2026-12-10-redis/README.md) | C | 用单线程事件循环消除锁竞争，用表示编码分离榨干每一字节内存 |
 
-### 网络与分布式（1）
+### 网络与分布式（2）
 
 | 日期 | 项目 | 语言 | 一句话思想 |
 | --- | --- | --- | --- |
+| 2026-12-23 | [gRPC](notes/2026-12-23-grpc/README.md) | C++ | 用统一 op batch 与线性 filter 栈锚定 RPC 语义，用 Combiner/ExecCtx 把串行化从线程阻塞中解耦，再以 EventEngine + Promise/Party 并发非并行模型渐进替换旧 iomgr |
 | 2026-12-16 | [Envoy](notes/2026-12-16-envoy/README.md) | C++ | 用线程本地槽位把控制面更新搬出热路径，用显式状态机把异步与背压变成可编程的暂停和续跑 |
 
 ### 编译器与语言（1）
@@ -72,9 +73,9 @@
 | 语言 | 篇数 |
 | --- | --- |
 | C | 2 |
+| C++ | 2 |
 | Go | 2 |
 | Rust | 2 |
-| C++ | 1 |
 | Dart | 1 |
 | Java | 1 |
 | JavaScript | 1 |

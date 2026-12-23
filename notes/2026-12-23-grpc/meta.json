@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-23",
+  "slug": "grpc",
+  "project": "gRPC",
+  "repo": "https://github.com/grpc/grpc",
+  "language": "C++",
+  "stars": "45.5k+",
+  "domain": "跨语言 RPC 通信基础设施",
+  "category": "网络与分布式",
+  "title": "gRPC C-core：线性过滤器栈、Combiner 与非并行 Promise 的十年演进",
+  "one_liner": "用统一 op batch 与线性 filter 栈锚定 RPC 语义，用 Combiner/ExecCtx 把串行化从线程阻塞中解耦，再以 EventEngine + Promise/Party 并发非并行模型渐进替换旧 iomgr",
+  "tags": [
+    "通道过滤器栈",
+    "Combiner",
+    "EventEngine",
+    "Promise Party",
+    "内存配额回收",
+    "渐进式架构迁移"
+  ]
+}
