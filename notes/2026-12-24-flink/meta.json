@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-24",
+  "slug": "flink",
+  "project": "Apache Flink",
+  "repo": "https://github.com/apache/flink",
+  "language": "Java",
+  "stars": "26.5k+",
+  "domain": "分布式有状态流处理引擎",
+  "category": "并发与异步",
+  "title": "Apache Flink：带内屏障快照、单线程邮箱与信用流控的流式运行时",
+  "one_liner": "让检查点屏障随数据流动并用对齐/非对齐降级换取一致性，用单线程 mailbox 热路径串行化全部控制动作，用信用点把网络背压变成有界的缓冲区所有权",
+  "tags": [
+    "异步屏障快照",
+    "对齐与非对齐检查点",
+    "Task Mailbox",
+    "信用点流控",
+    "事件时间水位线",
+    "算子链编译"
+  ]
+}

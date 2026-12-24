@@ -193,6 +193,7 @@ code-design-atlas/
 | 2026-12-21 | flutter | Flutter | Dart | 前端架构 | Widget/Element/RenderObject三树分离配置/身份/几何 + 单向约束布局下推尺寸上收isTight剪枝 + canUpdate只判runtimeType与key最小化身份 + 脏标记延迟批量帧刷新相位机去重 + relayout boundary截断依赖传播 + mixin线性组合Binding能力链 + parentData槽父挂私有附注 + GlobalKey全局注册表O(1)跨树访问 |
 | 2026-12-22 | etcd | etcd | Go | 存储与数据库 | 全局单调(Main,Sub) Revision统一事务边界/历史读/Watch + 内存B-tree键索引指向bbolt大端Revision追加值 + synced/unsynced/victim三态Watch把慢消费者移出实时路径 + Ready管道notifyc屏障与同事务consistent index钉死崩溃边界 + 租约过期权收敛Leader并速率整形 + 批量提交配读缓冲回写与版本化ConcurrentReadTx |
 | 2026-12-23 | grpc | gRPC | C++ | 网络与分布式 | 线性filter栈+统一op batch固定RPC语义与单块连续内存布局 + Combiner用MPSC执行权移交与finally写批处理替代锁阻塞 + ExecCtx栈上TLS延迟Flush + EventEngine依赖注入渐进替换legacy iomgr + Promise/Party单原子字打包16槽位并发非并行与位图精准唤醒 + LockfreeEvent单字低位标记状态机 + epoll每轮限流1事件换公平性 + MemoryQuota按benign/idle/destructive三级Race回收 |
+| 2026-12-24 | flink | Apache Flink | Java | 并发与异步 | 带内CheckpointBarrier把全局快照降为多输入局部对齐 + 对齐超时自动降级非对齐持久化在途通道状态 + 编译期算子链折叠单线程任务 + 信用点绑定buffer所有权反压与阻塞通道浮动缓冲主动归还 + TaskMailbox单线程热路径与紧急邮件FIFO因果序 + StatusWatermarkValve对齐最小堆与空闲源摘除 + CheckpointCoordinator异步Future链锁外触发 |
 
 ---
 
@@ -234,3 +235,6 @@ code-design-atlas/
 - 2026-12-23：gRPC 的一手架构说明藏在 `src/core/**/AGENTS.md`（维护者写的目录级文档），选题后先批量 raw 拉取，比二手博客准确；但 `promise/AGENTS.md:51` 说 `ArenaPromise` 已 deprecated、同文件 `:72` 又推荐性能敏感场景使用，文档内部也会自相矛盾，最终以源码实体为准。
 - 2026-12-23：gRPC 的 `doc/core/*.md` 分层沉积严重——`grpc-polling-engines.md`/`combiner-explainer.md` 仍讲旧 iomgr 的 `pollset_neighborhood` 与指定轮询者，现代 `event_engine/posix_engine/ev_epoll1_linux.cc` 已是单例 `g_epoll_set_` + `MAX_EPOLL_EVENTS_HANDLED_PER_ITERATION=1`；写「为什么」必须回当前分支实现核对，不能照抄旧设计文档。
 - 2026-12-23：EventEngine 的抽象接口在 `include/grpc/event_engine/event_engine.h`，实现在 `src/core/lib/event_engine/`（Posix/Windows/CF 三套），先 `git/trees/master?recursive=1` 落盘路径清单再拼 contents URL；常量如 `kMaxParticipants=16`、`kLocked=0x0000'0008'0000'0000` 要核到定义行。
+- 2026-12-24：Flink 当前 master 已把 barrier 状态机、mailbox、watermark、StreamTask 统一收在 `flink-runtime/src/main/java/org/apache/flink/streaming/runtime/...`，按旧资料的 `flink-streaming-java/src/main/java/...` 拼 URL 会 404；先 `git/trees/master?recursive=1` 落盘 36k 路径清单再定位。
+- 2026-12-24：Flink 旧资料常见的 `BarrierBuffer` 已退场，对齐/非对齐切换改由 `checkpointing/` 下 `BarrierHandlerState` + `SingleCheckpointBarrierHandler` + `Alternating*` 状态类实现；写旧机制前必须核实当前状态机类名，不能照抄旧博客。
+- 2026-12-24：Flink 的一手「为什么」密集写在源码类级 Javadoc 里——`MailboxProcessor:44-65` 热路径、`StreamTask:1897-1909` 紧急邮件因果序、`RemoteInputChannel:651-657` 阻塞后未公告信用竞态、`CheckpointCoordinator:654-656,714-717` 锁作用域与 hook 顺序、`StatusWatermarkValve:72-85` 堆不变量；优先 raw 拉类注释，比二手资料准确且可直接作迁移论据。
