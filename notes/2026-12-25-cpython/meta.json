@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-25",
+  "slug": "cpython",
+  "project": "CPython",
+  "repo": "https://github.com/python/cpython",
+  "language": "Python",
+  "stars": "76.8k+",
+  "domain": "编程语言运行时",
+  "category": "编译器与语言",
+  "title": "CPython：把运行时假设写进指令的自适应特化与分层执行体",
+  "one_liner": "一份字节码 DSL 生成多层解释器，内联缓存与指数退避把类型假设就地编译进指令，trace 与 copy-and-patch JIT 只接管真正热的代码",
+  "tags": [
+    "自适应特化",
+    "内联缓存",
+    "字节码DSL",
+    "分层JIT",
+    "标记指针",
+    "分代循环回收"
+  ]
+}
