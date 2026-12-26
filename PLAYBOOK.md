@@ -195,6 +195,7 @@ code-design-atlas/
 | 2026-12-23 | grpc | gRPC | C++ | 网络与分布式 | 线性filter栈+统一op batch固定RPC语义与单块连续内存布局 + Combiner用MPSC执行权移交与finally写批处理替代锁阻塞 + ExecCtx栈上TLS延迟Flush + EventEngine依赖注入渐进替换legacy iomgr + Promise/Party单原子字打包16槽位并发非并行与位图精准唤醒 + LockfreeEvent单字低位标记状态机 + epoll每轮限流1事件换公平性 + MemoryQuota按benign/idle/destructive三级Race回收 |
 | 2026-12-24 | flink | Apache Flink | Java | 并发与异步 | 带内CheckpointBarrier把全局快照降为多输入局部对齐 + 对齐超时自动降级非对齐持久化在途通道状态 + 编译期算子链折叠单线程任务 + 信用点绑定buffer所有权反压与阻塞通道浮动缓冲主动归还 + TaskMailbox单线程热路径与紧急邮件FIFO因果序 + StatusWatermarkValve对齐最小堆与空闲源摘除 + CheckpointCoordinator异步Future链锁外触发 |
 | 2026-12-25 | cpython | CPython | Python | 编译器与语言 | 单一bytecodes.c DSL生成Tier1/Tier2元数据与JIT stencils + 内联缓存守卫自适应特化与16位退避计数器 + trace录制微操作与copy-and-patch执行体及有界侧出口 + 轻量栈上帧与PyFrameObject惰性物化 + dk_version单调版本守卫 + 引用计数/三代环GC/QSBR三轨内存回收 |
+| 2026-12-26 | linux | Linux Kernel | C | 系统与内核 | 更新拆分为摘除与延迟回收两阶段换取读侧零同步 + rcu_node合并树位图归约让每层最后一人上报 + 低2位状态加高位计数的单调gp_seq把宽限期降为无锁整数比较 + 编译期配置分叉与gp_kthread状态机外置复杂协调 + sparse地址空间注解与lockdep夹住C语言无锁契约 |
 
 ---
 
@@ -244,3 +245,6 @@ code-design-atlas/
 - 2026-12-25：CPython 自适应特化的缓存结构只在 `Include/internal/pycore_code.h`（`_PyLoadGlobalCache` 等），退避计数器在 `Include/internal/pycore_backoff.h`，栈值标记指针在 `Include/internal/pycore_stackref.h`（`Py_TAG_REFCNT=1`、`Py_INT_TAG=3`），都不在 `object.h` 或旧资料的 `pycore_pystate.h`；凭印象拼头文件路径会扑空。
 - 2026-12-25：CPython 同一族指令的命名容易混——`family(LOAD_GLOBAL)` 成员是 `LOAD_GLOBAL_BUILTIN`（单数），但其 uop 实现函数叫 `_LOAD_GLOBAL_BUILTINS`、宏叫 `macro(LOAD_GLOBAL_BUILTIN)`；`LOAD_FAST_BORROW` 已用 `replicate(8)` 生成变体，写锚点必须按 raw 原文逐字核对单复数。
 - 2026-12-25：要区分 CPython 的构建变体再谈 GC/并发——默认 GIL 构建用 `Python/gc.c` 三代分代 GC 与 `PyGC_Head` 标记位，free-threaded 构建用 `Python/gc_free_threading.c` 全堆扫描且无分代，JIT 需 `--enable-experimental-jit`；把默认构建的结论当普适事实会写错边界。
+- 2026-12-26：Linux 这类超 7 万文件的仓库调用 `git/trees/master?recursive=1` 会在 71,340 条处被 GitHub 截断（只到 `drivers/`），拿不到 `kernel/`、`include/` 路径，必须先对目标子目录用 `contents` API 列目录或按子树 SHA 拉取。
+- 2026-12-26：RCU「读侧零开销」要追完整条调用链才准确——`rcu_read_lock()` → `__rcu_read_lock()`（`include/linux/rcupdate.h:110-113`）→ `preempt_disable()`，仅在 `!CONFIG_PREEMPT_COUNT` 下 `include/linux/preempt.h:323` 才退化为 `barrier()`；`CONFIG_PREEMPT_RCU` 仍要读写 `current->rcu_read_lock_nesting`。
+- 2026-12-26：Linux 主线的 `call_rcu()` 在 `CONFIG_RCU_LAZY` 下默认 lazy 且 `__call_rcu_common` 经 `call_rcu_defer`/`rcu_do_enqueue` 分流，重复提交 `rcu_head` 会主动改写成 `rcu_leak_callback` 防链表自环；写「延迟回收的代价」前必须读 `kernel/rcu/tree.c:3150-3401` 的当前实现，不能照抄旧资料的纯 `call_rcu` 流程。

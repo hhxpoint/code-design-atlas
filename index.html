@@ -31,9 +31,18 @@
 <body>
 <header>
   <h1>Code Design Atlas</h1>
-  <p>顶级代码设计知识图谱。每天精选 1 个高 star、代码质量过硬的开源项目，只讲设计思想与可迁移的精华。共 14 篇。</p>
+  <p>顶级代码设计知识图谱。每天精选 1 个高 star、代码质量过硬的开源项目，只讲设计思想与可迁移的精华。共 15 篇。</p>
 </header>
 <main>
+    <article class="card">
+      <div class="stripe" style="background:#B45309"></div>
+      <div class="body">
+        <div class="meta"><span>2026-12-26</span><span class="tag">系统与内核</span><span>C · 257,871 stars</span></div>
+        <h2><a href="notes/2026-12-26-linux/README.md">Linux 内核：把读侧同步成本压到零的 RCU 宽限期状态机</a></h2>
+        <p class="one">把一次更新拆成「摘除引用」与「延迟回收」两阶段，让读侧只承诺时间边界，再把全局一致性收敛到分层位图与单调宽限期序号上</p>
+        <div class="tags"><span class="chip">#RCU</span><span class="chip">#宽限期</span><span class="chip">#合并树</span><span class="chip">#每CPU分片</span><span class="chip">#内存序</span><span class="chip">#延迟回收</span></div>
+      </div>
+    </article>
     <article class="card">
       <div class="stripe" style="background:#0F766E"></div>
       <div class="body">
