@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-27",
+  "slug": "rails",
+  "project": "Ruby on Rails",
+  "repo": "https://github.com/rails/rails",
+  "language": "Ruby",
+  "stars": "59272",
+  "domain": "Web 应用框架",
+  "category": "框架与抽象",
+  "title": "Ruby on Rails：声明式启动拓扑、延迟加载钩子与请求执行边界",
+  "one_liner": "用独立 Railtie 加拓扑排序解耦组件装配，用惰性加载钩子把配置推迟到类载入时，用成对执行包装器收口请求生命周期",
+  "tags": [
+    "Railtie",
+    "拓扑排序",
+    "LazyLoadHooks",
+    "load_defaults",
+    "MiddlewareStack",
+    "ExecutionWrapper"
+  ]
+}

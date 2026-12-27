@@ -196,6 +196,7 @@ code-design-atlas/
 | 2026-12-24 | flink | Apache Flink | Java | 并发与异步 | 带内CheckpointBarrier把全局快照降为多输入局部对齐 + 对齐超时自动降级非对齐持久化在途通道状态 + 编译期算子链折叠单线程任务 + 信用点绑定buffer所有权反压与阻塞通道浮动缓冲主动归还 + TaskMailbox单线程热路径与紧急邮件FIFO因果序 + StatusWatermarkValve对齐最小堆与空闲源摘除 + CheckpointCoordinator异步Future链锁外触发 |
 | 2026-12-25 | cpython | CPython | Python | 编译器与语言 | 单一bytecodes.c DSL生成Tier1/Tier2元数据与JIT stencils + 内联缓存守卫自适应特化与16位退避计数器 + trace录制微操作与copy-and-patch执行体及有界侧出口 + 轻量栈上帧与PyFrameObject惰性物化 + dk_version单调版本守卫 + 引用计数/三代环GC/QSBR三轨内存回收 |
 | 2026-12-26 | linux | Linux Kernel | C | 系统与内核 | 更新拆分为摘除与延迟回收两阶段换取读侧零同步 + rcu_node合并树位图归约让每层最后一人上报 + 低2位状态加高位计数的单调gp_seq把宽限期降为无锁整数比较 + 编译期配置分叉与gp_kthread状态机外置复杂协调 + sparse地址空间注解与lockdep夹住C语言无锁契约 |
+| 2026-12-27 | rails | Ruby on Rails | Ruby | 框架与抽象 | Railtie契约加TSort拓扑排序让内核不认识组件 + LazyLoadHooks已注册/已载入双向重放把配置推迟到类载入期 + load_defaults递归级联版本化默认值 + 条件化中间件栈对齐请求与常量卸载边界 + ExecutionWrapper成对run!/complete!与每应用匿名子类隔离active_key + 可切换thread/fiber的IsolatedExecutionState |
 
 ---
 
@@ -248,3 +249,7 @@ code-design-atlas/
 - 2026-12-26：Linux 这类超 7 万文件的仓库调用 `git/trees/master?recursive=1` 会在 71,340 条处被 GitHub 截断（只到 `drivers/`），拿不到 `kernel/`、`include/` 路径，必须先对目标子目录用 `contents` API 列目录或按子树 SHA 拉取。
 - 2026-12-26：RCU「读侧零开销」要追完整条调用链才准确——`rcu_read_lock()` → `__rcu_read_lock()`（`include/linux/rcupdate.h:110-113`）→ `preempt_disable()`，仅在 `!CONFIG_PREEMPT_COUNT` 下 `include/linux/preempt.h:323` 才退化为 `barrier()`；`CONFIG_PREEMPT_RCU` 仍要读写 `current->rcu_read_lock_nesting`。
 - 2026-12-26：Linux 主线的 `call_rcu()` 在 `CONFIG_RCU_LAZY` 下默认 lazy 且 `__call_rcu_common` 经 `call_rcu_defer`/`rcu_do_enqueue` 分流，重复提交 `rcu_head` 会主动改写成 `rcu_leak_callback` 防链表自环；写「延迟回收的代价」前必须读 `kernel/rcu/tree.c:3150-3401` 的当前实现，不能照抄旧资料的纯 `call_rcu` 流程。
+- 2026-12-27：Rails 的一手架构总览在仓库根 `AGENTS.md`，初始化期配置纪律在 `guides/source/configuring.md:49,51` 的 WARNING/NOTE，版本化默认值逐项清单也在该指南的 "Versioned Default Values"，比二手博客准确且可直接作为「边界与代价」素材。
+- 2026-12-27：Rails 的启动与请求机制跨多个 gem——`initializable.rb`（TSort 双哈希边表）、`application.rb:492-496`（Bootstrap+railties+Finisher）、`application/finisher.rb`（并发/重载 hook）、`actionpack/.../executor.rb`（请求终结），选题后先用 `git/trees/main?recursive=1` 落盘路径清单再按组件定位，别只盯 `railtie.rb`。
+- 2026-12-27：Rails 的 `ActiveSupport::Executor` 只有 8 行，真正实现在父类 `ActiveSupport::ExecutionWrapper`；且 `Rails::Application#initialize` 为每个应用 `Class.new(ActiveSupport::Executor)` 生成匿名子类，靠 `inherited` 分配独立 `active_key`——遇到薄类文件必须追父类与实例化处，否则会漏掉多实例隔离这条关键思想。
+- 2026-12-27：Rails `load_defaults` 是递归级联（8.2→8.1→8.0→…→5.0）且每个分支用 `respond_to?(:组件名)` 守卫，因为组件可独立安装；写版本默认值论断要核到当前主线最新分支（本次为 `"8.2"`）与 `@loaded_config_version` 赋值行，不能停在旧资料常见的 7.0/7.1。
