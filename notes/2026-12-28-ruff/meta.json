@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-28",
+  "slug": "ruff",
+  "project": "Ruff",
+  "repo": "https://github.com/astral-sh/ruff",
+  "language": "Rust",
+  "stars": "52k+",
+  "domain": "Python 静态分析与代码格式化工具链",
+  "category": "构建与工具链",
+  "title": "Ruff：单遍求值序语义分析、编译期规则分派与语言无关格式化 IR",
+  "one_liner": "把一次词法分析拆成按输入粒度短路的规则通道，用求值序单遍遍历重建 Python 语义，再把格式化决策下沉到语言无关 IR 求解器",
+  "tags": [
+    "单遍语义分析",
+    "位集规则分派",
+    "修复收敛",
+    "格式化IR",
+    "增量缓存",
+    "代码生成"
+  ]
+}

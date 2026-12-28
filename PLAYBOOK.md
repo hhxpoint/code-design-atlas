@@ -197,6 +197,7 @@ code-design-atlas/
 | 2026-12-25 | cpython | CPython | Python | 编译器与语言 | 单一bytecodes.c DSL生成Tier1/Tier2元数据与JIT stencils + 内联缓存守卫自适应特化与16位退避计数器 + trace录制微操作与copy-and-patch执行体及有界侧出口 + 轻量栈上帧与PyFrameObject惰性物化 + dk_version单调版本守卫 + 引用计数/三代环GC/QSBR三轨内存回收 |
 | 2026-12-26 | linux | Linux Kernel | C | 系统与内核 | 更新拆分为摘除与延迟回收两阶段换取读侧零同步 + rcu_node合并树位图归约让每层最后一人上报 + 低2位状态加高位计数的单调gp_seq把宽限期降为无锁整数比较 + 编译期配置分叉与gp_kthread状态机外置复杂协调 + sparse地址空间注解与lockdep夹住C语言无锁契约 |
 | 2026-12-27 | rails | Ruby on Rails | Ruby | 框架与抽象 | Railtie契约加TSort拓扑排序让内核不认识组件 + LazyLoadHooks已注册/已载入双向重放把配置推迟到类载入期 + load_defaults递归级联版本化默认值 + 条件化中间件栈对齐请求与常量卸载边界 + ExecutionWrapper成对run!/complete!与每应用匿名子类隔离active_key + 可切换thread/fiber的IsolatedExecutionState |
+| 2026-12-28 | ruff | Ruff | Rust | 构建与工具链 | LintSource输入粒度分通道加编译期const位集短路 + 求值序单遍AST遍历配Binding/Traversal/Clean-up/Analysis四步协议与延迟队列 + 只追加arena语义模型配五字段Snapshot分支回溯 + Parsed同时持有AST与无损Token流共享字节坐标 + 语言无关FormatElement IR把排版决策下沉求解器 + 修复排序全序隔离组重叠检测与MAX_ITERATIONS收敛回退 + 确定性CacheKey两级键只缓存干净文件 |
 
 ---
 
@@ -253,3 +254,8 @@ code-design-atlas/
 - 2026-12-27：Rails 的启动与请求机制跨多个 gem——`initializable.rb`（TSort 双哈希边表）、`application.rb:492-496`（Bootstrap+railties+Finisher）、`application/finisher.rb`（并发/重载 hook）、`actionpack/.../executor.rb`（请求终结），选题后先用 `git/trees/main?recursive=1` 落盘路径清单再按组件定位，别只盯 `railtie.rb`。
 - 2026-12-27：Rails 的 `ActiveSupport::Executor` 只有 8 行，真正实现在父类 `ActiveSupport::ExecutionWrapper`；且 `Rails::Application#initialize` 为每个应用 `Class.new(ActiveSupport::Executor)` 生成匿名子类，靠 `inherited` 分配独立 `active_key`——遇到薄类文件必须追父类与实例化处，否则会漏掉多实例隔离这条关键思想。
 - 2026-12-27：Rails `load_defaults` 是递归级联（8.2→8.1→8.0→…→5.0）且每个分支用 `respond_to?(:组件名)` 守卫，因为组件可独立安装；写版本默认值论断要核到当前主线最新分支（本次为 `"8.2"`）与 `@loaded_config_version` 赋值行，不能停在旧资料常见的 7.0/7.1。
+- 2026-12-28：Ruff 的一手架构「为什么」密集写在 crate 模块级 `//!` 文档（`checkers/ast/mod.rs:1-16` 讲求值序单遍与四步协议、`ruff_formatter/src/lib.rs:1-6`、`printer/mod.rs:630-649` 讲 IR 与 Fill 五情形），`docs/linter.md` 主要是用户向功能说明，写设计思想要先 raw 拉模块头注释。
+- 2026-12-28：Ruff 的 `registry.rs` 已退化为「reexport `codes.rs` + `LintSource` 编译期通道索引」，`Rule` 枚举由 `ruff_macros::map_codes` 从规则声明生成、`codes.rs` 由 `ruff_dev generate-all` 维护；按旧印象去 `registry.rs` 找规则枚举会扑空。
+- 2026-12-28：Ruff 缓存键分两级且用独立 `CacheKey` trait（确定性/可移植优先于 `Hash`）——包级 `cache_key(package_root, settings, crate_version)` 与文件级 `FileCacheKey{mtime, permissions, script_mode}`，只验文件 mtime 会漏掉配置/版本失效这一层；且 `diagnostics.rs` 只缓存无诊断、无写盘副作用的干净文件。
+- 2026-12-28：写自动修复机制不能只讲 edit 叠加——Ruff 的正确性由 `apply_fixes` 的 `cmp_fix` 全序传递性、`IsolationLevel::Group` 互斥、`last_pos` 重叠检测，以及 `lint_fix` 的 `MAX_ITERATIONS=100` 与首轮语法基线校验+回退共同保证，缺任何一环都会写出不完整的修复设计。
+- 2026-12-28：选题现场核实 `pnpm/pnpm` 的 gh `language` 字段为 Rust（非 TypeScript），再次印证不能按仓库名猜语言；本轮 Ruff 的 Rust 与「构建与工具链」上次均为 12-20，已滑出 12-22..28 的 7 天窗口。
