@@ -265,3 +265,4 @@ code-design-atlas/
 - 2026-12-29：`runtime-core` 不含任何 DOM API，`createRenderer(options)` 靠入参注入 host ops，DOM 实现在 `runtime-dom/src/nodeOps.ts`/`patchProp.ts`；仓库跨 `packages/` 多子包，锚点要写清相对 `packages/` 的路径（如 `compiler-core/src/transform.ts:43-63`），并先 `git/trees/main?recursive=1` 落盘路径清单（约 800 条）。
 - 2026-12-29：本机 `gh api -H "Accept: application/vnd.github.raw" .../contents/PATH` 单文件约 8 秒，批量拉 30+ 个源码文件必须放后台任务跑，前台循环会触发超时转后台且收不到完成通知，先 `wc -l` 核验文件齐全再动笔。
 - 2026-12-29：与已收录的 React（12-14，同为前端架构但 JavaScript、运行时 Fiber 调度）同分类对照要写进正文而非只贴链接——Vue 3 把「哪里会变」前移到模板编译期（PatchFlags/BlockTree），运行时只做按标记的局部 diff，这是编译期契约与 React 运行时不可中断 Fiber 的根本差异。
+- 2026-12-29：`--push` 的 git 通道再次报 `Failed to connect to github.com:443`（本地产物已保留、未重跑脚本），按 12-17 经验走 Git Data API：POST blobs → POST tree（带 base_tree）→ POST commit（parent 取远端旧 sha）→ PATCH ref 快进；API 建出的 commit sha 与本地不同但 tree sha 完全一致（`e413919`），且逐文件 blob sha 与本地相同，可据此确认与本地提交内容等价——复用脚本时注意 `author.date` 必须是带冒号的 `+08:00` 形式，否则 422。
