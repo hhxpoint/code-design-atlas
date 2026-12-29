@@ -5,9 +5,9 @@
 
 不复述功能，只讲设计。每篇都回答三个问题——它面对什么约束、作者做了什么取舍、我能拿走什么。
 
-> **最新一篇**：[Ruff：单遍求值序语义分析、编译期规则分派与语言无关格式化 IR](notes/2026-12-28-ruff/README.md)
+> **最新一篇**：[Vue 3：编译期契约、推拉式响应式图与块树差分之间的最小运行时](notes/2026-12-29-vue-core/README.md)
 
-目前已收录 **17** 篇。
+目前已收录 **18** 篇。
 
 ## 按分类浏览
 
@@ -65,10 +65,11 @@
 | 2026-12-28 | [Ruff](notes/2026-12-28-ruff/README.md) | Rust | 把一次词法分析拆成按输入粒度短路的规则通道，用求值序单遍遍历重建 Python 语义，再把格式化决策下沉到语言无关 IR 求解器 |
 | 2026-12-20 | [ripgrep](notes/2026-12-20-ripgrep/README.md) | Rust | 用持久化 ignore 树解锁无锁并行遍历，用 Candidate/Confirmed 两阶段契约把正则搜索拆成向量化预筛与精确验证 |
 
-### 前端架构（2）
+### 前端架构（3）
 
 | 日期 | 项目 | 语言 | 一句话思想 |
 | --- | --- | --- | --- |
+| 2026-12-29 | [Vue 3 (vuejs/core)](notes/2026-12-29-vue-core/README.md) | TypeScript | 编译器把「哪里会变」写成位标志与块树交给运行时，响应式用带版本号的双向链表边做推拉式按值传播，运行时只留按 id 排序的微任务调度和按标记的局部 diff |
 | 2026-12-21 | [Flutter](notes/2026-12-21-flutter/README.md) | Dart | 用 Widget/Element/RenderObject 三棵树把「描述、身份、几何」彻底分离，用单向约束布局把 O(N²) 的 UI 排布压成一次下推一次上收 |
 | 2026-12-14 | [React](notes/2026-12-14-react/README.md) | JavaScript | 用 Fiber 链表替代递归调用栈获得可中断渲染，用双缓冲树隔离中间态，用 Lane 位掩码表达优先级批次，用 HostConfig 把协调算法与渲染平台解耦 |
 
@@ -92,6 +93,7 @@
 | Julia | 1 |
 | Python | 1 |
 | Ruby | 1 |
+| TypeScript | 1 |
 
 ## 关于
 

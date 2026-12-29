@@ -198,6 +198,7 @@ code-design-atlas/
 | 2026-12-26 | linux | Linux Kernel | C | 系统与内核 | 更新拆分为摘除与延迟回收两阶段换取读侧零同步 + rcu_node合并树位图归约让每层最后一人上报 + 低2位状态加高位计数的单调gp_seq把宽限期降为无锁整数比较 + 编译期配置分叉与gp_kthread状态机外置复杂协调 + sparse地址空间注解与lockdep夹住C语言无锁契约 |
 | 2026-12-27 | rails | Ruby on Rails | Ruby | 框架与抽象 | Railtie契约加TSort拓扑排序让内核不认识组件 + LazyLoadHooks已注册/已载入双向重放把配置推迟到类载入期 + load_defaults递归级联版本化默认值 + 条件化中间件栈对齐请求与常量卸载边界 + ExecutionWrapper成对run!/complete!与每应用匿名子类隔离active_key + 可切换thread/fiber的IsolatedExecutionState |
 | 2026-12-28 | ruff | Ruff | Rust | 构建与工具链 | LintSource输入粒度分通道加编译期const位集短路 + 求值序单遍AST遍历配Binding/Traversal/Clean-up/Analysis四步协议与延迟队列 + 只追加arena语义模型配五字段Snapshot分支回溯 + Parsed同时持有AST与无损Token流共享字节坐标 + 语言无关FormatElement IR把排版决策下沉求解器 + 修复排序全序隔离组重叠检测与MAX_ITERATIONS收敛回退 + 确定性CacheKey两级键只缓存干净文件 |
+| 2026-12-29 | vue-core | Vue 3 (vuejs/core) | TypeScript | 前端架构 | 编译期PatchFlags/BlockTree把「哪里会变」写成契约 + Link双向链表边兼作依赖与订阅节点配版本号按值截断的推拉式响应式 + uid二分插入的微任务拓扑调度 + BindingTypes编译期绑定分析内联_unref + cacheStatic静态分级提升与缓存 |
 
 ---
 
@@ -259,3 +260,8 @@ code-design-atlas/
 - 2026-12-28：Ruff 缓存键分两级且用独立 `CacheKey` trait（确定性/可移植优先于 `Hash`）——包级 `cache_key(package_root, settings, crate_version)` 与文件级 `FileCacheKey{mtime, permissions, script_mode}`，只验文件 mtime 会漏掉配置/版本失效这一层；且 `diagnostics.rs` 只缓存无诊断、无写盘副作用的干净文件。
 - 2026-12-28：写自动修复机制不能只讲 edit 叠加——Ruff 的正确性由 `apply_fixes` 的 `cmp_fix` 全序传递性、`IsolationLevel::Group` 互斥、`last_pos` 重叠检测，以及 `lint_fix` 的 `MAX_ITERATIONS=100` 与首轮语法基线校验+回退共同保证，缺任何一环都会写出不完整的修复设计。
 - 2026-12-28：选题现场核实 `pnpm/pnpm` 的 gh `language` 字段为 Rust（非 TypeScript），再次印证不能按仓库名猜语言；本轮 Ruff 的 Rust 与「构建与工具链」上次均为 12-20，已滑出 12-22..28 的 7 天窗口。
+- 2026-12-29：Vue 3 当前 main 的响应式已不是旧资料里的「Dep 持 Set + computed 建 effect」模型——`reactivity/dep.ts` 与 `effect.ts` 用 `Link` 同时作 sub 与 dep 的双向链表节点，`computed.ts:21-24` 注释明写 "computed no longer uses effect"（`ComputedRefImpl implements Subscriber`），状态全走 `EffectFlags` 位标志；写旧机制前必须 raw 拉当前源码。
+- 2026-12-29：Vue 3 源码大量机制有 `__DEV__` 分叉（调度器 `RECURSION_LIMIT=100` 递归保护、`ErrorCodes` 友好报错、try-catch 外提后的 dev 检查），生产构建被 Rollup 整段剔除；引用 `scheduler.ts`/`errorHandling.ts` 行为进笔记时必须标明是 dev-only，不能当生产语义写。
+- 2026-12-29：`runtime-core` 不含任何 DOM API，`createRenderer(options)` 靠入参注入 host ops，DOM 实现在 `runtime-dom/src/nodeOps.ts`/`patchProp.ts`；仓库跨 `packages/` 多子包，锚点要写清相对 `packages/` 的路径（如 `compiler-core/src/transform.ts:43-63`），并先 `git/trees/main?recursive=1` 落盘路径清单（约 800 条）。
+- 2026-12-29：本机 `gh api -H "Accept: application/vnd.github.raw" .../contents/PATH` 单文件约 8 秒，批量拉 30+ 个源码文件必须放后台任务跑，前台循环会触发超时转后台且收不到完成通知，先 `wc -l` 核验文件齐全再动笔。
+- 2026-12-29：与已收录的 React（12-14，同为前端架构但 JavaScript、运行时 Fiber 调度）同分类对照要写进正文而非只贴链接——Vue 3 把「哪里会变」前移到模板编译期（PatchFlags/BlockTree），运行时只做按标记的局部 diff，这是编译期契约与 React 运行时不可中断 Fiber 的根本差异。
