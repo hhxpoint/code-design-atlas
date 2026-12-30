@@ -31,9 +31,18 @@
 <body>
 <header>
   <h1>Code Design Atlas</h1>
-  <p>顶级代码设计知识图谱。每天精选 1 个高 star、代码质量过硬的开源项目，只讲设计思想与可迁移的精华。共 18 篇。</p>
+  <p>顶级代码设计知识图谱。每天精选 1 个高 star、代码质量过硬的开源项目，只讲设计思想与可迁移的精华。共 19 篇。</p>
 </header>
 <main>
+    <article class="card">
+      <div class="stripe" style="background:#57534E"></div>
+      <div class="body">
+        <div class="meta"><span>2026-12-30</span><span class="tag">基础设施与配置</span><span>Go · 68.5k stars</span></div>
+        <h2><a href="notes/2026-12-30-prometheus/README.md">Prometheus：追加写分块、WAL 检查点与读写隔离构造的时序存储引擎</a></h2>
+        <p class="one">用两小时不可变块与 16 字节对齐的 postings 索引换取顺序写和廉价范围扫描，用 WAL 先行提交加检查点把崩溃恢复钉死在有界窗口，再用 AppendID 水位线把并发写入与快照读隔离开</p>
+        <div class="tags"><span class="chip">#时序数据库</span><span class="chip">#append-only块</span><span class="chip">#WAL检查点</span><span class="chip">#Gorilla异或压缩</span><span class="chip">#读写隔离</span><span class="chip">#陈旧性标记</span></div>
+      </div>
+    </article>
     <article class="card">
       <div class="stripe" style="background:#0369A1"></div>
       <div class="body">

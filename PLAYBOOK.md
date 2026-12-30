@@ -199,6 +199,7 @@ code-design-atlas/
 | 2026-12-27 | rails | Ruby on Rails | Ruby | 框架与抽象 | Railtie契约加TSort拓扑排序让内核不认识组件 + LazyLoadHooks已注册/已载入双向重放把配置推迟到类载入期 + load_defaults递归级联版本化默认值 + 条件化中间件栈对齐请求与常量卸载边界 + ExecutionWrapper成对run!/complete!与每应用匿名子类隔离active_key + 可切换thread/fiber的IsolatedExecutionState |
 | 2026-12-28 | ruff | Ruff | Rust | 构建与工具链 | LintSource输入粒度分通道加编译期const位集短路 + 求值序单遍AST遍历配Binding/Traversal/Clean-up/Analysis四步协议与延迟队列 + 只追加arena语义模型配五字段Snapshot分支回溯 + Parsed同时持有AST与无损Token流共享字节坐标 + 语言无关FormatElement IR把排版决策下沉求解器 + 修复排序全序隔离组重叠检测与MAX_ITERATIONS收敛回退 + 确定性CacheKey两级键只缓存干净文件 |
 | 2026-12-29 | vue-core | Vue 3 (vuejs/core) | TypeScript | 前端架构 | 编译期PatchFlags/BlockTree把「哪里会变」写成契约 + Link双向链表边兼作依赖与订阅节点配版本号按值截断的推拉式响应式 + uid二分插入的微任务拓扑调度 + BindingTypes编译期绑定分析内联_unref + cacheStatic静态分级提升与缓存 |
+| 2026-12-30 | prometheus | Prometheus | Go | 基础设施与配置 | 两小时不可变块与按时间相交选块 + 16字节对齐offset/16让series ID直接就是寻址地址 + WAL先行提交配keep/mint检查点把崩溃回放钉死在有界窗口 + 网格对齐时间戳与StaleNaN把序列消失编码成数据点 + AppendID水位线与截断等待队列做读写隔离 + Gorilla异或压缩配只读mmap三层读取路径 |
 
 ---
 
@@ -266,3 +267,8 @@ code-design-atlas/
 - 2026-12-29：本机 `gh api -H "Accept: application/vnd.github.raw" .../contents/PATH` 单文件约 8 秒，批量拉 30+ 个源码文件必须放后台任务跑，前台循环会触发超时转后台且收不到完成通知，先 `wc -l` 核验文件齐全再动笔。
 - 2026-12-29：与已收录的 React（12-14，同为前端架构但 JavaScript、运行时 Fiber 调度）同分类对照要写进正文而非只贴链接——Vue 3 把「哪里会变」前移到模板编译期（PatchFlags/BlockTree），运行时只做按标记的局部 diff，这是编译期契约与 React 运行时不可中断 Fiber 的根本差异。
 - 2026-12-29：`--push` 的 git 通道再次报 `Failed to connect to github.com:443`（本地产物已保留、未重跑脚本），按 12-17 经验走 Git Data API：POST blobs → POST tree（带 base_tree）→ POST commit（parent 取远端旧 sha）→ PATCH ref 快进；API 建出的 commit sha 与本地不同但 tree sha 完全一致（`e413919`），且逐文件 blob sha 与本地相同，可据此确认与本地提交内容等价——复用脚本时注意 `author.date` 必须是带冒号的 `+08:00` 形式，否则 422。
+- 2026-12-30：Windows Git Bash 下 `cat filelist | xargs -P 5 -n 1 bash fetch.sh` 批量调 gh api 会报 `xargs: environment is too large for exec`，改用 `while IFS= read -r f; do bash fetch.sh "$f" & ...每 5 个 wait` 的后台批并发方式，37 个源码文件 52 秒拉全，且必须放后台任务执行避免前台超时。
+- 2026-12-30：Prometheus TSDB 的一手「为什么」密集写在源码注释而非 `docs/storage.md`——`db.go:68-69` 目录后缀保 meta.json 可恢复、`head.go:2648-2650` 填充空间塞 map 反而更慢、`head.go:2500` 锁外 mmap 防拖慢抓取、`wlog/wlog.go:693-700` 压缩无收益即回退、`head_append.go:1358/1402` WAL 记录因果顺序，写设计思想前先批量 raw 拉模块头注释。
+- 2026-12-30：`tsdb/index/index.go` 已有 opt-in `FormatV4`（`WriterOptions.FormatVersion`，默认仍 V2），`tsdb/docs/format/index.md` 前段布局图讲基础格式、末尾 Version 4 段才说明去掉旧 label indices，写索引格式论断必须核对文档版本段与写入默认值，不能只看开头 ASCII 图。
+- 2026-12-30：跨模块常量要按树清单定位真实文件——`StaleNaN`（`0x7ff0000000000002`，与 `NormalNaN` 区分）在 `model/value/value.go:24-34` 而不在 `tsdb/` 内；`docs/storage.md:59-76,202-207` 明写本地存储不集群不复制、远程读只拉原始序列且 PromQL 仍本机求值，是「边界与代价」的一手素材。
+- 2026-12-30：现场核实语言与分类窗口——Prometheus 的 gh `language` 为 Go（上次 12-22 etcd）、分类「基础设施与配置」（上次 12-15 Kubernetes），相对 12-30 均已滑出 12-23..12-29 的 7 天窗口；与已收录 etcd/K8s/Flink/Redis/ripgrep 在关联阅读逐项写清路线差异。

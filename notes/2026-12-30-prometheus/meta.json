@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-30",
+  "slug": "prometheus",
+  "project": "Prometheus",
+  "repo": "https://github.com/prometheus/prometheus",
+  "language": "Go",
+  "stars": "68.5k",
+  "domain": "时序监控与本地时序数据库",
+  "category": "基础设施与配置",
+  "title": "Prometheus：追加写分块、WAL 检查点与读写隔离构造的时序存储引擎",
+  "one_liner": "用两小时不可变块与 16 字节对齐的 postings 索引换取顺序写和廉价范围扫描，用 WAL 先行提交加检查点把崩溃恢复钉死在有界窗口，再用 AppendID 水位线把并发写入与快照读隔离开",
+  "tags": [
+    "时序数据库",
+    "append-only块",
+    "WAL检查点",
+    "Gorilla异或压缩",
+    "读写隔离",
+    "陈旧性标记"
+  ]
+}
