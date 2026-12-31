@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-31",
+  "slug": "duckdb",
+  "project": "DuckDB",
+  "repo": "https://github.com/duckdb/duckdb",
+  "language": "C++",
+  "stars": "44682",
+  "domain": "进程内列式分析型数据库",
+  "category": "存储与数据库",
+  "title": "DuckDB：进程内向量化推式执行与列段自适应压缩",
+  "one_liner": "用 2048 行的多表示 Vector 把压缩态一路推到算子，用行组并行与事务本地缓冲把进程内 OLAP 的写放大与锁竞争压到最低",
+  "tags": [
+    "向量化执行",
+    "推式流水线",
+    "列式行组",
+    "轻量压缩",
+    "MVCC",
+    "缓冲池淘汰"
+  ]
+}

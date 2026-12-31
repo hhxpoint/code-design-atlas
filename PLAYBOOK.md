@@ -200,6 +200,7 @@ code-design-atlas/
 | 2026-12-28 | ruff | Ruff | Rust | 构建与工具链 | LintSource输入粒度分通道加编译期const位集短路 + 求值序单遍AST遍历配Binding/Traversal/Clean-up/Analysis四步协议与延迟队列 + 只追加arena语义模型配五字段Snapshot分支回溯 + Parsed同时持有AST与无损Token流共享字节坐标 + 语言无关FormatElement IR把排版决策下沉求解器 + 修复排序全序隔离组重叠检测与MAX_ITERATIONS收敛回退 + 确定性CacheKey两级键只缓存干净文件 |
 | 2026-12-29 | vue-core | Vue 3 (vuejs/core) | TypeScript | 前端架构 | 编译期PatchFlags/BlockTree把「哪里会变」写成契约 + Link双向链表边兼作依赖与订阅节点配版本号按值截断的推拉式响应式 + uid二分插入的微任务拓扑调度 + BindingTypes编译期绑定分析内联_unref + cacheStatic静态分级提升与缓存 |
 | 2026-12-30 | prometheus | Prometheus | Go | 基础设施与配置 | 两小时不可变块与按时间相交选块 + 16字节对齐offset/16让series ID直接就是寻址地址 + WAL先行提交配keep/mint检查点把崩溃回放钉死在有界窗口 + 网格对齐时间戳与StaleNaN把序列消失编码成数据点 + AppendID水位线与截断等待队列做读写隔离 + Gorilla异或压缩配只读mmap三层读取路径 |
+| 2026-12-31 | duckdb | DuckDB | C++ | 存储与数据库 | 编译期断言锁死2048行DataChunk作全系统流通货币 + FLAT/CONSTANT/DICTIONARY/SEQUENCE多表示Vector与UnifiedVectorFormat把压缩态一路推进算子 + 推式流水线配Event/MetaPipeline依赖图与每Producer独立MPSC公平轮转 + 122880行RowGroup×ColumnSegment段级自适应轻量压缩与zonemap跳扫 + 事务私有LocalStorage大块MergeStorage与UndoBuffer旧版本链分离写放大 + BufferPool按FileBufferType三级淘汰队列与弱引用惰性死节点清理 |
 
 ---
 
@@ -272,3 +273,8 @@ code-design-atlas/
 - 2026-12-30：`tsdb/index/index.go` 已有 opt-in `FormatV4`（`WriterOptions.FormatVersion`，默认仍 V2），`tsdb/docs/format/index.md` 前段布局图讲基础格式、末尾 Version 4 段才说明去掉旧 label indices，写索引格式论断必须核对文档版本段与写入默认值，不能只看开头 ASCII 图。
 - 2026-12-30：跨模块常量要按树清单定位真实文件——`StaleNaN`（`0x7ff0000000000002`，与 `NormalNaN` 区分）在 `model/value/value.go:24-34` 而不在 `tsdb/` 内；`docs/storage.md:59-76,202-207` 明写本地存储不集群不复制、远程读只拉原始序列且 PromQL 仍本机求值，是「边界与代价」的一手素材。
 - 2026-12-30：现场核实语言与分类窗口——Prometheus 的 gh `language` 为 Go（上次 12-22 etcd）、分类「基础设施与配置」（上次 12-15 Kubernetes），相对 12-30 均已滑出 12-23..12-29 的 7 天窗口；与已收录 etcd/K8s/Flink/Redis/ripgrep 在关联阅读逐项写清路线差异。
+- 2026-12-31：DuckDB 官网旧入口 `https://duckdb.org/dev/` 已 404，一手 internals 文档在 `https://duckdb.org/docs/stable/internals/overview` 与 `/docs/2.0/internals/{vector,storage}`，且源码仓库内无 `docs/` 目录，架构说明要读仓库根 `AGENTS.md` 与 `src/README.md`。
+- 2026-12-31：DuckDB `src/README.md` 仍称 parser 用 `libpg_query`，当前 `main` 的 `src/parser/parser.cpp` 已是 `compiled_grammar` 的 PEG parser；文档滞后于代码，锚点必须以源码实体为准，并把这处不一致写进「边界与代价」。
+- 2026-12-31：`STANDARD_VECTOR_SIZE`（默认 2048 且编译期断言为 2 的幂）定义在 `src/include/duckdb/common/vector_size.hpp`，不在常见的 `common/constants.hpp`；`DEFAULT_ROW_GROUP_SIZE=122880`、`DEFAULT_BLOCK_ALLOC_SIZE=262144` 则在 `storage/storage_info.hpp`，常量要按树清单定位定义文件。
+- 2026-12-31：Windows Git Bash 里在命令行内联多行 heredoc 脚本容易触发 `unexpected EOF while looking for matching quote`，批量 `gh api` 拉取源码时改用 Write 工具落盘 `.sh` 与文件清单、再以后台 5 路并发执行比内联脚本稳得多（40 个文件 26 秒零失败）。
+- 2026-12-31：现场核实 DuckDB 的 gh `language` 为 C++（上次 12-23 gRPC）、分类「存储与数据库」（上次 12-22 etcd），相对 12-31 均已滑出 12-24..12-30 的 7 天窗口；与 etcd/Prometheus/Redis/Flink/CPython 在关联阅读逐项写清「进程内列式压缩态执行 vs 分布式 KV/时序/流处理」的路线差异。
