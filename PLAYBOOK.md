@@ -201,6 +201,7 @@ code-design-atlas/
 | 2026-12-29 | vue-core | Vue 3 (vuejs/core) | TypeScript | 前端架构 | 编译期PatchFlags/BlockTree把「哪里会变」写成契约 + Link双向链表边兼作依赖与订阅节点配版本号按值截断的推拉式响应式 + uid二分插入的微任务拓扑调度 + BindingTypes编译期绑定分析内联_unref + cacheStatic静态分级提升与缓存 |
 | 2026-12-30 | prometheus | Prometheus | Go | 基础设施与配置 | 两小时不可变块与按时间相交选块 + 16字节对齐offset/16让series ID直接就是寻址地址 + WAL先行提交配keep/mint检查点把崩溃回放钉死在有界窗口 + 网格对齐时间戳与StaleNaN把序列消失编码成数据点 + AppendID水位线与截断等待队列做读写隔离 + Gorilla异或压缩配只读mmap三层读取路径 |
 | 2026-12-31 | duckdb | DuckDB | C++ | 存储与数据库 | 编译期断言锁死2048行DataChunk作全系统流通货币 + FLAT/CONSTANT/DICTIONARY/SEQUENCE多表示Vector与UnifiedVectorFormat把压缩态一路推进算子 + 推式流水线配Event/MetaPipeline依赖图与每Producer独立MPSC公平轮转 + 122880行RowGroup×ColumnSegment段级自适应轻量压缩与zonemap跳扫 + 事务私有LocalStorage大块MergeStorage与UndoBuffer旧版本链分离写放大 + BufferPool按FileBufferType三级淘汰队列与弱引用惰性死节点清理 |
+| 2027-01-01 | kafka | Apache Kafka | Java | 网络与分布式 | 页缓存+O(1)追加分区日志取代进程内缓存与B树 + ISR动态仲裁(f+1抗f故障)与AlterPartition控制器持久化 + Purgatory持锁注册重检与512分片事件驱动结算 + 客户端持offset拉模式长轮询与增量FetchSession + Kafkaesque Raft单线程事件控制器 + 4KB页缓存8192字节暖区二分 + sendfile零拷贝链 + 公平有界BufferPool与锁外分配 |
 
 ---
 
@@ -278,3 +279,8 @@ code-design-atlas/
 - 2026-12-31：`STANDARD_VECTOR_SIZE`（默认 2048 且编译期断言为 2 的幂）定义在 `src/include/duckdb/common/vector_size.hpp`，不在常见的 `common/constants.hpp`；`DEFAULT_ROW_GROUP_SIZE=122880`、`DEFAULT_BLOCK_ALLOC_SIZE=262144` 则在 `storage/storage_info.hpp`，常量要按树清单定位定义文件。
 - 2026-12-31：Windows Git Bash 里在命令行内联多行 heredoc 脚本容易触发 `unexpected EOF while looking for matching quote`，批量 `gh api` 拉取源码时改用 Write 工具落盘 `.sh` 与文件清单、再以后台 5 路并发执行比内联脚本稳得多（40 个文件 26 秒零失败）。
 - 2026-12-31：现场核实 DuckDB 的 gh `language` 为 C++（上次 12-23 gRPC）、分类「存储与数据库」（上次 12-22 etcd），相对 12-31 均已滑出 12-24..12-30 的 7 天窗口；与 etcd/Prometheus/Redis/Flink/CPython 在关联阅读逐项写清「进程内列式压缩态执行 vs 分布式 KV/时序/流处理」的路线差异。
+- 2027-01-01：Kafka 主线 `trunk` 的 broker 仍是 Java/Scala 混合栈——`server/src/main/java/org/apache/kafka/server/ReplicaManager.java` 仅 2.8KB 委托壳，真正的副本逻辑在 `core/src/main/scala/kafka/server/ReplicaManager.scala`（133KB），不能因 gh `language` 为 Java 就只在 Java 目录找核心实现。
+- 2027-01-01：Kafka 一手「为什么」最密集的是源码类级注释与 `docs/design/design.md`——`AbstractIndex.java:327-383` 完整推导 8192 字节暖区与 4KB 页缓存 LRU 的关系、`DelayedOperationPurgatory.java:127-154` 直接画出三线程死锁链并给出「checkAndComplete 不得持独占锁」契约，比二手博客可靠且可直接作迁移论据。
+- 2027-01-01：Kafka 文档滞后于代码——`docs/implementation/log.md` 仍称删除用 copy-on-write segment list，当前 `LogSegments.java:42` 已是 `ConcurrentSkipListMap`；`docs/design/design.md:109` 补充 SSL 不走 sendfile，写边界前必须把设计文档与当前代码逐条对账。
+- 2027-01-01：`KafkaRaftClient.java:129-168` 类注释点明 KRaft 是「选举纯 Raft、复制靠 follower Fetch」的 Kafkaesque 变体，`BeginQuorumEpochRequestData` 正是为适配拉取式复制而新增；写与 etcd 的对照时不能把 KRaft 当标准 Raft 照抄。
+- 2027-01-01：现场核实 Kafka 的 gh `language` 为 Java（上次 12-24 Flink）、分类「网络与分布式」（上次 12-23 gRPC），相对 2027-01-01 均已滑出 12-26..01-01 的 7 天窗口；与 etcd/Flink/Redis/Prometheus/Linux 在关联阅读逐项写清路线差异。

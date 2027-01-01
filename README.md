@@ -5,9 +5,9 @@
 
 不复述功能，只讲设计。每篇都回答三个问题——它面对什么约束、作者做了什么取舍、我能拿走什么。
 
-> **最新一篇**：[DuckDB：进程内向量化推式执行与列段自适应压缩](notes/2026-12-31-duckdb/README.md)
+> **最新一篇**：[Apache Kafka：追加式分区日志、ISR 动态仲裁与拉模式流控的协同设计](notes/2027-01-01-kafka/README.md)
 
-目前已收录 **20** 篇。
+目前已收录 **21** 篇。
 
 ## 按分类浏览
 
@@ -26,10 +26,11 @@
 | 2026-12-22 | [etcd](notes/2026-12-22-etcd/README.md) | Go | 用 (Main, Sub) 二级 Revision 给每次事务赋予全局可比的时间轴，以内存 B-tree 索引指向 bbolt 追加写，并用批量提交与版本化读缓冲让强一致与高吞吐共存 |
 | 2026-12-10 | [redis](notes/2026-12-10-redis/README.md) | C | 用单线程事件循环消除锁竞争，用表示编码分离榨干每一字节内存 |
 
-### 网络与分布式（2）
+### 网络与分布式（3）
 
 | 日期 | 项目 | 语言 | 一句话思想 |
 | --- | --- | --- | --- |
+| 2027-01-01 | [Apache Kafka](notes/2027-01-01-kafka/README.md) | Java | 把 OS 页缓存与 O(1) 追加日志当基础设施，用 ISR 动态仲裁与事件驱动 Purgatory 把复制、确认和消费拉到同一条字节流水线上 |
 | 2026-12-23 | [gRPC](notes/2026-12-23-grpc/README.md) | C++ | 用统一 op batch 与线性 filter 栈锚定 RPC 语义，用 Combiner/ExecCtx 把串行化从线程阻塞中解耦，再以 EventEngine + Promise/Party 并发非并行模型渐进替换旧 iomgr |
 | 2026-12-16 | [Envoy](notes/2026-12-16-envoy/README.md) | C++ | 用线程本地槽位把控制面更新搬出热路径，用显式状态机把异步与背压变成可编程的暂停和续跑 |
 
@@ -88,8 +89,8 @@
 | C | 3 |
 | C++ | 3 |
 | Go | 3 |
+| Java | 3 |
 | Rust | 3 |
-| Java | 2 |
 | Dart | 1 |
 | JavaScript | 1 |
 | Julia | 1 |

@@ -1,0 +1,20 @@
+{
+  "date": "2027-01-01",
+  "slug": "kafka",
+  "project": "Apache Kafka",
+  "repo": "https://github.com/apache/kafka",
+  "language": "Java",
+  "stars": "34609",
+  "domain": "分布式事件流平台",
+  "category": "网络与分布式",
+  "title": "Apache Kafka：追加式分区日志、ISR 动态仲裁与拉模式流控的协同设计",
+  "one_liner": "把 OS 页缓存与 O(1) 追加日志当基础设施，用 ISR 动态仲裁与事件驱动 Purgatory 把复制、确认和消费拉到同一条字节流水线上",
+  "tags": [
+    "分区日志",
+    "ISR",
+    "零拷贝",
+    "Purgatory",
+    "KRaft",
+    "增量Fetch"
+  ]
+}
