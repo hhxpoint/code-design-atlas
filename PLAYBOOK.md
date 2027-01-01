@@ -284,3 +284,4 @@ code-design-atlas/
 - 2027-01-01：Kafka 文档滞后于代码——`docs/implementation/log.md` 仍称删除用 copy-on-write segment list，当前 `LogSegments.java:42` 已是 `ConcurrentSkipListMap`；`docs/design/design.md:109` 补充 SSL 不走 sendfile，写边界前必须把设计文档与当前代码逐条对账。
 - 2027-01-01：`KafkaRaftClient.java:129-168` 类注释点明 KRaft 是「选举纯 Raft、复制靠 follower Fetch」的 Kafkaesque 变体，`BeginQuorumEpochRequestData` 正是为适配拉取式复制而新增；写与 etcd 的对照时不能把 KRaft 当标准 Raft 照抄。
 - 2027-01-01：现场核实 Kafka 的 gh `language` 为 Java（上次 12-24 Flink）、分类「网络与分布式」（上次 12-23 gRPC），相对 2027-01-01 均已滑出 12-26..01-01 的 7 天窗口；与 etcd/Flink/Redis/Prometheus/Linux 在关联阅读逐项写清路线差异。
+- 2027-01-01：`--push` 的 git 443 通道报 `Recv failure: Connection was reset`（且 fetch 远端失败，本地产物保留、未重跑脚本）；按 12-17/12-29 经验先用 gh api 读远端 main 的 commit/tree sha，再用 Git Data API 以 base_tree + 5 个变更文件 blob 原子建树、提交并 PATCH ref，远端三项回读全过。
