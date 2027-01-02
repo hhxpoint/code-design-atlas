@@ -1,0 +1,20 @@
+{
+  "date": "2027-01-02",
+  "slug": "ray",
+  "project": "Ray",
+  "repo": "https://github.com/ray-project/ray",
+  "language": "Python",
+  "stars": "44.7k",
+  "domain": "分布式 AI 计算引擎",
+  "category": "并发与异步",
+  "title": "Ray：以 Owner 为中心的分布式对象与两级租约调度",
+  "one_liner": "把对象元数据归属给创建它的 Worker，用共享内存对象库与可回退租约调度，把细粒度分布式计算压到接近单机的编程体验",
+  "tags": [
+    "分布式所有权",
+    "两级租约调度",
+    "共享内存对象库",
+    "分布式引用计数",
+    "谱系重建",
+    "零拷贝fd传递"
+  ]
+}

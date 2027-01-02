@@ -202,6 +202,7 @@ code-design-atlas/
 | 2026-12-30 | prometheus | Prometheus | Go | 基础设施与配置 | 两小时不可变块与按时间相交选块 + 16字节对齐offset/16让series ID直接就是寻址地址 + WAL先行提交配keep/mint检查点把崩溃回放钉死在有界窗口 + 网格对齐时间戳与StaleNaN把序列消失编码成数据点 + AppendID水位线与截断等待队列做读写隔离 + Gorilla异或压缩配只读mmap三层读取路径 |
 | 2026-12-31 | duckdb | DuckDB | C++ | 存储与数据库 | 编译期断言锁死2048行DataChunk作全系统流通货币 + FLAT/CONSTANT/DICTIONARY/SEQUENCE多表示Vector与UnifiedVectorFormat把压缩态一路推进算子 + 推式流水线配Event/MetaPipeline依赖图与每Producer独立MPSC公平轮转 + 122880行RowGroup×ColumnSegment段级自适应轻量压缩与zonemap跳扫 + 事务私有LocalStorage大块MergeStorage与UndoBuffer旧版本链分离写放大 + BufferPool按FileBufferType三级淘汰队列与弱引用惰性死节点清理 |
 | 2027-01-01 | kafka | Apache Kafka | Java | 网络与分布式 | 页缓存+O(1)追加分区日志取代进程内缓存与B树 + ISR动态仲裁(f+1抗f故障)与AlterPartition控制器持久化 + Purgatory持锁注册重检与512分片事件驱动结算 + 客户端持offset拉模式长轮询与增量FetchSession + Kafkaesque Raft单线程事件控制器 + 4KB页缓存8192字节暖区二分 + sendfile零拷贝链 + 公平有界BufferPool与锁外分配 |
+| 2027-01-02 | ray | Ray | Python | 并发与异步 | Owner持有对象元数据配ObjectRef自带owner地址与PubSub订阅去中心化位置目录 + 两级raylet租约调度按关键资源利用率top-k随机选点并pin参数防驱逐 + 依赖阻塞触发等待队列尾部spillback + Plasma共享内存fd传递零拷贝读与20%超额LRU淘汰 + 分布式引用计数管回收配1GiB有界任务谱系按需重建 + Actor复用长驻任务与方法级并发组 |
 
 ---
 
@@ -285,3 +286,8 @@ code-design-atlas/
 - 2027-01-01：`KafkaRaftClient.java:129-168` 类注释点明 KRaft 是「选举纯 Raft、复制靠 follower Fetch」的 Kafkaesque 变体，`BeginQuorumEpochRequestData` 正是为适配拉取式复制而新增；写与 etcd 的对照时不能把 KRaft 当标准 Raft 照抄。
 - 2027-01-01：现场核实 Kafka 的 gh `language` 为 Java（上次 12-24 Flink）、分类「网络与分布式」（上次 12-23 gRPC），相对 2027-01-01 均已滑出 12-26..01-01 的 7 天窗口；与 etcd/Flink/Redis/Prometheus/Linux 在关联阅读逐项写清路线差异。
 - 2027-01-01：`--push` 的 git 443 通道报 `Recv failure: Connection was reset`（且 fetch 远端失败，本地产物保留、未重跑脚本）；按 12-17/12-29 经验先用 gh api 读远端 main 的 commit/tree sha，再用 Git Data API 以 base_tree + 5 个变更文件 blob 原子建树、提交并 PATCH ref，远端三项回读全过。
+- 2027-01-02：Ray 的 Python 用户 API 与 C++ 核心运行时分层极深——`ObjectRef` 不在 `python/ray/_private/worker.py` 而在 Cython `python/ray/includes/object_ref.pxi:50`，`__init__`/`__dealloc__` 直接桥接 C++ `add_object_ref_reference`/`remove_object_ref_reference`；只查 Python 层会漏掉分布式引用计数这条主线。
+- 2027-01-02：Ray 当前 master 已把调度提交器从 `src/ray/core_worker/transport/` 迁到 `src/ray/core_worker/task_submission/`，而 `doc/source/core/internals/task-lifecycle.md:47,53,58,66,78` 仍链旧路径；`plasma/store.cc:26` 头注释仍称 20 字节 SHA1 ObjectID，而 `design_docs/id_specification.md` 已是 28 字节，写边界章节时这两处文档滞后可作为一手素材。
+- 2027-01-02：Ray 的一手「为什么」密集在源码注释与 `src/ray/design_docs/{id_specification,task_states,actor_states}.md`——`local_lease_manager.cc:452-465` 讲 spillback 条件与激进 TODO、`cluster_lease_manager.cc:204-208` 讲按 scheduling class 避免队头阻塞、`object_manager.cc:698-720` 讲 seal 通知与 move 记录的竞态、`reference_counter.h:381-417` 给出 RefCount/OutOfScope 合成公式，比二手博客可靠。
+- 2027-01-02：Ray 的关键数值常量集中在 `src/ray/common/ray_config_def.h`（`max_lineage_bytes=1GiB:224`、`worker_fetch_request_size=10000:322`、`object_manager_default_chunk_size=5MiB:508`、`max_object_report_batch_size=2000:1002`），调度阈值与对象库配比则在 `doc/source/core/scheduling/{index,memory-management}.md`，写数值前须分别核实。
+- 2027-01-02：现场核实 Ray 的 gh `language` 为 Python（上次 12-25 CPython）、分类「并发与异步」（上次 12-24 Flink），相对 2027-01-02 均已滑出 12-27..01-02 的 7 天窗口；与 Tokio/Flink/etcd/DuckDB/Prometheus 在关联阅读逐项写清路线差异。
